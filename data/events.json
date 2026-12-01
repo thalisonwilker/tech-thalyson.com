@@ -1,24 +1,29 @@
 [
   {
     "id": 5,
+    "slug": "ia-com-breja-2026",
     "title": "IA com breja 2026",
     "date": "2026-04-25",
     "location": "Black Dog Pub - Belém, PA",
     "type": "Palestra",
     "status": "completed",
-    "description": "Além do Chat: Aplicando IA para acelerar o desenvolvimento de APIs REST com framework Django"
+    "description": "Além do Chat: Aplicando IA para acelerar o desenvolvimento de APIs REST com framework Django",
+    "featured": true
   },
   {
     "id": 4,
+    "slug": "flisol-belem-2026",
     "title": "Flisol 2026-Belém",
     "date": "2026-04-25",
     "location": "Faci Wyden - Belém, PA",
     "type": "Palestra",
     "status": "completed",
-    "description": "Descubra o Langflow - Construindo IA de Forma Simples e Aberta"
+    "description": "Descubra o Langflow - Construindo IA de Forma Simples e Aberta",
+    "featured": true
   },
   {
     "id": 3,
+    "slug": "python-norte-2025",
     "title": "Python Norte 2025",
     "date": "2025-07-20",
     "location": "Unama Alcino Cacela - Belém, PA",
@@ -28,6 +33,7 @@
   },
   {
     "id": 2,
+    "slug": "devopsdays-2025",
     "title": "DevOpsDay Belém 2025",
     "date": "2025-06-07",
     "location": "Unama Alcino Cacela - Belém, PA",
@@ -37,11 +43,30 @@
   },
   {
     "id": 1,
-    "title": "Python Brasil",
+    "slug": "python-brasil-2024",
+    "title": "Python Brasil 2024",
     "date": "2024-10-16",
     "location": "Edificio Bolsa do Rio - Rio de Janeiro, RJ",
     "type": "Participação",
     "status": "completed",
-    "description": "Minha primeira participação na Python Brasil, a maior conferência de Python do Brasil!"
+    "description": "Minha primeira participação na Python Brasil, a maior conferência de Python do Brasil!",
+    "images": [
+      {
+        "src": "assets/python-brasil-2024/IMG_3615.jpg",
+        "alt": "Palestra sobre Langflow e RAG na Python Brasil 2024, com o público acompanhando.",
+        "caption": "Uma palestra sobre Langflow e RAG."
+      },
+      {
+        "src": "assets/python-brasil-2024/encontro-python-brasil-rio-2024.jpg",
+        "alt": "Thalyson e amigos reunidos em uma selfie durante a Python Brasil 2024.",
+        "caption": "Um registro com amigos da comunidade."
+      }
+    ],
+    "featured": true,
+    "primaryImage": {
+      "src": "assets/python-brasil-2024/IMG_3637.jpg",
+      "alt": "Thalyson posa diante do painel da Python Brasil 2024, no Rio de Janeiro.",
+      "caption": "No painel da Python Brasil, no Rio."
+    }
   }
 ]

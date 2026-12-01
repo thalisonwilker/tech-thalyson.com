@@ -54,12 +54,14 @@ export function createSiteServer({ root = 'dist', allowedHost } = {}) {
     if (allowedHost && hostname !== allowedHost) return respond(404, 'Não encontrado');
     if (allowedHost) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
 
+    const isEventPage = /^\/eventos\/[a-z0-9]+(?:-[a-z0-9]+)*\/?$/.test(pathname);
     if (pathname === '/') pathname = '/index.html';
+    else if (isEventPage) pathname = `${pathname.replace(/\/$/, '')}/index.html`;
     const file = resolve(directory, '.' + pathname);
 
     const isAllowedDir = pathname.startsWith('/assets/') || pathname.startsWith('/data/');
     if (
-      (!pages.has(pathname) && !isAllowedDir) ||
+      (!pages.has(pathname) && !isAllowedDir && !isEventPage) ||
       !file.startsWith(directory + sep) ||
       !types[extname(file)] ||
       pathname.includes('..')

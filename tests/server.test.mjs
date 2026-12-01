@@ -1,6 +1,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { request } from 'node:http';
+import { readFile } from 'node:fs/promises';
 import { createSiteServer } from '../scripts/server.mjs';
 
 const server = createSiteServer({ root: 'dist', allowedHost: 'tech.thalyson.com' });
@@ -89,4 +90,19 @@ test('rejects unsupported methods and malformed URLs', async () => {
 test('serves canonical sitemap and robots', async () => {
   assert.match((await get('/sitemap.xml')).body, /https:\/\/tech\.thalyson\.com\//);
   assert.match((await get('/robots.txt')).body, /Sitemap:/);
+});
+
+test('serves one page per event generated from data/events.json', async () => {
+  const response = await get('/eventos/python-brasil-2024/');
+  assert.equal(response.status, 200);
+  assert.match(response.body, /<title>Python Brasil 2024 \| thalyson\.tech<\/title>/);
+  assert.equal((await get('/eventos/nao-existe/')).status, 404);
+});
+
+test('home links to every event page', async () => {
+  const events = JSON.parse(await readFile('data/events.json', 'utf8'));
+  const { body } = await get('/');
+  for (const { slug } of events) {
+    assert.ok(body.includes(`href="/eventos/${slug}/"`), `link para ${slug}`);
+  }
 });

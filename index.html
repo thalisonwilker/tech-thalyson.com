@@ -1,197 +1,812 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101513">
-  <meta name="description"
-    content="Apaixonado por aprender e compartilhar conhecimento. Desenvolvedor e palestrante. Eventos, palestras e vídeos sobre Python e IA.">
-  <meta name="author" content="Thalyson Wilker">
-  <meta name="robots" content="index, follow">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://tech.thalyson.com/">
-  <meta property="og:title" content="thalyson.tech | Aprender e compartilhar">
-  <meta property="og:description"
-    content="Apaixonado por aprender e compartilhar conhecimento. Desenvolvedor e palestrante. Eventos, palestras e vídeos sobre Python e IA.">
-  <meta property="og:image" content="https://tech.thalyson.com/assets/thalyson-evento.jpg">
-  <meta property="og:image:alt" content="Thalyson Wilker">
-  <meta property="og:image:width" content="768">
-  <meta property="og:image:height" content="1024">
-  <meta property="og:locale" content="pt_BR">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="thalyson.tech | Aprender e compartilhar">
-  <meta name="twitter:description"
-    content="Apaixonado por aprender e compartilhar conhecimento. Desenvolvedor e palestrante. Eventos, palestras e vídeos sobre Python e IA.">
-  <meta name="twitter:image" content="https://tech.thalyson.com/assets/thalyson-evento.jpg">
-  <meta name="twitter:image:alt" content="Thalyson Wilker">
-  <title>thalyson.tech | Aprender e compartilhar</title>
-  <link rel="canonical" href="https://tech.thalyson.com/">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-    crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Thalyson Wilker",
-    "url": "https://tech.thalyson.com",
-    "image": "https://tech.thalyson.com/assets/thalyson-evento.jpg",
-    "sameAs": [
-      "https://github.com/thalisonwilker",
-      "https://linkedin.com/in/thalysonwilker",
-      "https://www.youtube.com/@pythoncomthalyson"
-    ],
-    "jobTitle": "Desenvolvedor de Software",
-    "description": "Apaixonado por aprender e compartilhar conhecimento. Desenvolvedor e palestrante.",
-    "address": { "@type": "PostalAddress", "addressLocality": "Belém", "addressRegion": "PA", "addressCountry": "BR" }
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thalyson.tech | Thalyson Wilker, desenvolvedor e palestrante</title>
+<meta name="description" content="Thalyson Wilker, desenvolvedor de software paraense. Python, Django e IA. Palestras, organização e participação em eventos tech como Python Brasil, Python Norte, DevOpsDays Belém e Flisol.">
+<meta name="author" content="Thalyson Wilker">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#170B26">
+<link rel="canonical" href="https://tech.thalyson.com/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Thalyson Wilker | Raízes paraenses. Pensamento global. Tecnologia com propósito.">
+<meta property="og:description" content="Desenvolvedor, palestrante e entusiasta de IA. Confira minhas palestras e a minha participação em eventos tech.">
+<meta property="og:url" content="https://tech.thalyson.com/">
+<meta property="og:image" content="https://tech.thalyson.com/assets/thalyson-evento.jpg">
+<meta property="og:image:alt" content="Thalyson ao lado de um robô no Startup Summit">
+<meta property="og:image:width" content="768">
+<meta property="og:image:height" content="1024">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Thalyson Wilker | Raízes paraenses. Pensamento global. Tecnologia com propósito.">
+<meta name="twitter:description" content="Desenvolvedor, palestrante e entusiasta de IA. Confira minhas palestras e a minha participação em eventos tech.">
+<meta name="twitter:image" content="https://tech.thalyson.com/assets/thalyson-evento.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Thalyson Wilker",
+  "url": "https://tech.thalyson.com/",
+  "image": "https://tech.thalyson.com/assets/thalyson-evento.jpg",
+  "jobTitle": "Desenvolvedor de software",
+  "description": "Desenvolvedor de software paraense, apaixonado por tecnologia, inteligência artificial e inovação.",
+  "address": { "@type": "PostalAddress", "addressLocality": "Belém", "addressRegion": "PA", "addressCountry": "BR" },
+  "knowsAbout": ["Python", "Django", "APIs REST", "Inteligência Artificial", "LLMs", "Open Source"],
+  "sameAs": [
+    "https://github.com/thalisonwilker",
+    "https://linkedin.com/in/thalysonwilker",
+    "https://www.instagram.com/itkcah.py",
+    "https://www.youtube.com/@pythoncomthalyson"
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/styles.css">
 </head>
-
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="header container">
-    <a class="brand" href="#inicio" aria-label="thalyson.tech, início">thalyson<span>.</span>tech</a>
-    <nav aria-label="Navegação principal">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="#inicio" aria-label="thalyson.tech, início">thalyson.tech<span class="cursor" aria-hidden="true"></span></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Menu
+    </button>
+    <nav class="nav" id="nav" aria-label="Navegação principal">
       <a href="#eventos">Eventos</a>
-      <a href="#whoami">whoami</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#pybar">PyBar</a>
+      <a href="#palestras">Palestras</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#foco">Atuação</a>
       <a href="#videos">Vídeos</a>
-      <a class="nav-social" href="https://github.com/thalisonwilker" rel="noopener noreferrer" target="_blank"><i
-          class="fa-brands fa-github" aria-hidden="true"></i> GitHub
-        <span aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+      <a class="nav-cta" href="#contato">Convidar para um evento</a>
     </nav>
-  </header>
-  <main id="conteudo" class="container">
-    <section class="intro" id="inicio" aria-labelledby="intro-title">
-      <div class="intro-copy">
-        <h1 id="intro-title">Apaixonado por <em>aprender</em> e <em>compartilhar</em> conhecimento</h1>
+  </div>
+</header>
 
-        <p class="eyebrow"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> BELÉM, PA</p>
-      </div>
-      <figure class="portrait">
-        <img src="assets/thalyson-evento.jpg" alt="Thalyson ao lado de um robô no Startup Summit" width="768"
-          height="1024" loading="eager">
-        <figcaption>Entre código, encontros e boas conversas.</figcaption>
-      </figure>
-    </section>
+<main id="conteudo">
 
-    <section id="eventos" class="events section" aria-labelledby="events-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">01 / NA COMUNIDADE</p>
-          <h2 id="events-title">Fora do terminal</h2>
-        </div>
-        <p>Encontros, histórias e aprendizado.</p>
-      </div>
-      <div class="event-list" id="event-list" role="list">
-        <noscript>
-          <p style="color:var(--muted);padding:2rem 0">Habilite JavaScript para ver os eventos.</p>
-        </noscript>
-      </div>
-    </section>
-
-    <section id="whoami" class="section whoami" aria-labelledby="whoami-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">02 / QUEM SOU EU</p>
-          <h2 id="whoami-title">whoami</h2>
-        </div>
-        <p>Um pouco mais sobre minha história,<br>foco técnico e atuação na comunidade.</p>
-      </div>
-      <div class="whoami-terminal">
-        <div class="terminal-header">
-          <span class="terminal-dot"></span>
-          <span class="terminal-dot"></span>
-          <span class="terminal-dot"></span>
-          <span class="terminal-title">thalyson@tech:~</span>
-        </div>
-        <div class="terminal-body">
-          <p><span class="prompt">$</span>whoami</p>
-          <p class="terminal-output">thalyson-wilker</p>
-          <p><span class="prompt">$</span>cat sobre.txt</p>
-          <p class="terminal-output">Desenvolvedor de software focado em Python e Inteligência Artificial, nascido e
-            atuante em Belém do Pará. Apaixonado por compartilhar conhecimento através de palestras e eventos.
-          </p>
-          <p><span class="prompt">$</span>echo $INTERESSES</p>
-          <p class="terminal-output">Python · Django · APIs REST · IA &amp; LLMs · Open Source · Comunidades Tech</p>
+  <!-- HERO -->
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="pill"><span class="dot" aria-hidden="true"></span>Belém, PA. Palestrante e organizador de eventos tech.</p>
+        <h1 id="hero-title">
+          <span class="ph ph-1"><span class="ln">Desenvolvedor</span><span class="ln">por profissão,</span></span>
+          <span class="ph ph-2"><span class="ln">curioso</span><span class="ln">por natureza</span></span>
+          <span class="ph ph-3"><span class="ln">e empreendedor</span><span class="ln">por propósito.</span></span>
+        </h1>
+        <p class="hero-lead">Sou desenvolvedor de software paraense, apaixonado por tecnologia, inteligência artificial e inovação. Transformo problemas reais em soluções digitais, conectando engenharia de software, automação e visão de negócio.</p>
+        <div class="hero-cta">
+          <a class="btn btn-main" href="#eventos">
+            Ver meus eventos
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#contato">Convidar para o seu evento</a>
         </div>
       </div>
-    </section>
 
-    <section id="videos" class="section videos" aria-labelledby="videos-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="videos-title">Python como início, meio e fim.</h2>
+      <div class="lanyard" aria-label="Crachá de evento de Thalyson Wilker">
+        <div class="straps" aria-hidden="true">
+          <div class="strap strap-l"><span>thalyson.tech ◆ Python ◆ IA ◆ Belém ◆ thalyson.tech</span></div>
+          <div class="strap strap-r"><span>thalyson.tech ◆ Python ◆ IA ◆ Belém ◆ thalyson.tech</span></div>
         </div>
-      </div>
-      <a class="channel" href="https://www.youtube.com/@pythoncomthalyson/videos" rel="noopener noreferrer"
-        target="_blank">
-        <div class="channel-art" aria-hidden="true">
-          <span class="code-line">&gt;&gt;&gt; compartilhar()</span>
-          <span class="play"><i class="fa-solid fa-play"></i></span>
-          <span class="art-caption">PYTHON COM THALYSON</span>
-        </div>
-        <div class="channel-copy">
-          <span class="eyebrow"><i class="fa-brands fa-youtube" aria-hidden="true"></i> NO YOUTUBE</span>
-          <h3>Python com Thalyson</h3>
-          <p>Um espaço para aprender e trocar ideias sobre tecnologia. Me acompanhe também por lá.</p>
-          <span class="text-link">Assistir aos vídeos <span aria-hidden="true"><i
-                class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
-        </div>
-      </a>
-    </section>
-  </main>
-
-  <footer class="container footer">
-    <div>
-      <a class="brand" href="#inicio" aria-label="thalyson.tech, início">thalyson<span>.</span>tech</a>
-      <p>Aprender e compartilhar conhecimento.</p>
-    </div>
-    <nav aria-label="Redes sociais">
-      <a href="https://linkedin.com/in/thalysonwilker" rel="noopener noreferrer" target="_blank"><i
-          class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn <span aria-hidden="true"><i
-            class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
-      <a href="https://www.instagram.com/itkcah.py" rel="noopener noreferrer" target="_blank"><i
-          class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram <span aria-hidden="true"><i
-            class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
-      <a href="https://github.com/thalisonwilker" rel="noopener noreferrer" target="_blank"><i
-          class="fa-brands fa-github" aria-hidden="true"></i> GitHub <span aria-hidden="true"><i
-            class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
-    </nav>
-  </footer>
-
-  <script>
-    const MONTHS = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
-    function fmtDate(iso) {
-      const [y, m, d] = iso.split('-');
-      return `${String(d).padStart(2, '0')} ${MONTHS[+m - 1]} <span>${y}</span>`;
-    }
-    async function loadEvents() {
-      const list = document.getElementById('event-list');
-      try {
-        const res = await fetch('data/events.json');
-        if (!res.ok) throw new Error('fetch failed');
-        const events = await res.json();
-        list.innerHTML = events.map((e, i) => `
-          <article class="event" role="listitem" itemscope itemtype="https://schema.org/Event">
-            <time datetime="${e.date}">${fmtDate(e.date)}</time>
-            <div>
-              <span class="tag">${e.type}</span>
-              <h3 itemprop="name">${e.title}</h3>
-              <p itemprop="description">${e.description}</p>
-              <p class="location" itemprop="location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${e.location}</p>
+        <div class="crimp" aria-hidden="true"><i></i><i></i></div>
+        <svg class="ring" viewBox="0 0 44 62" width="44" height="62" aria-hidden="true"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f8"/><stop offset=".45" stop-color="#9ba1ac"/><stop offset=".7" stop-color="#e8eaee"/><stop offset="1" stop-color="#7b818c"/></linearGradient></defs><ellipse cx="22" cy="7" rx="5" ry="7" fill="none" stroke="url(#metal)" stroke-width="3"/><rect x="6" y="14" width="32" height="44" rx="11" fill="none" stroke="url(#metal)" stroke-width="4"/></svg>
+        <div class="badge-tilt" id="badge-tilt">
+          <div class="badge">
+            <span class="slot" aria-hidden="true"></span>
+            <div class="b-head"><span class="b-logo">thalyson.tech</span><span class="b-chip">Palco e bastidores</span></div>
+            <div class="badge-photo">
+              <span class="initials" aria-hidden="true">TW</span>
+              <img class="badge-img" src="/assets/thalyson-evento.jpg" width="768" height="1024" alt="Thalyson ao lado de um robô no Startup Summit" onerror="this.remove()">
+              <span class="frame" aria-hidden="true"></span>
+              <span class="cap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Startup Summit</span>
             </div>
-            <span class="event-number" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-          </article>`).join('');
-      } catch {
-        list.innerHTML = '<p style="color:var(--muted);padding:2rem 0">Não foi possível carregar os eventos.</p>';
-      }
-    }
-    loadEvents();
-  </script>
-</body>
+            <div class="b-id">
+              <div>
+                <p class="badge-name">Thalyson<br>Wilker</p>
+                <p class="badge-role">Desenvolvedor de software <span>Python, Django e IA</span></p>
+              </div>
+              <div class="qr" role="img" aria-label="QR code que abre tech.thalyson.com"><svg viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true"><path stroke="#170B26" stroke-width="1" d="M0 0.5h7m1 0h2m1 0h1m6 0h7m-25 1h1m5 0h1m1 0h1m2 0h1m1 0h2m3 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m2 0h5m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m4 0h1m1 0h1m4 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h1m2 0h2m-14 1h1m2 0h6m1 0h3m1 0h4m2 0h1m1 0h3m-25 1h2m1 0h3m2 0h1m2 0h1m1 0h3m3 0h5m-23 1h1m1 0h1m1 0h2m1 0h3m2 0h1m1 0h1m2 0h1m1 0h2m2 0h1m-25 1h6m1 0h1m4 0h1m1 0h1m1 0h1m1 0h2m1 0h4m-24 1h1m4 0h2m1 0h1m1 0h2m3 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m3 0h3m1 0h1m1 0h3m3 0h1m2 0h1m-24 1h4m1 0h4m1 0h1m3 0h3m1 0h1m1 0h5m-25 1h1m2 0h3m2 0h4m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m-25 1h1m1 0h6m4 0h9m1 0h2m-16 1h2m2 0h2m1 0h2m3 0h1m1 0h2m-24 1h7m1 0h4m4 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h1m4 0h4m3 0h1m-21 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h7m-21 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m2 0h2m4 0h2m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m1 0h2m2 0h5m-25 1h1m5 0h1m2 0h1m4 0h1m2 0h1m1 0h2m1 0h3m-25 1h7m1 0h1m1 0h1m1 0h1m2 0h4m2 0h1m2 0h1"/></svg></div>
+            </div>
+            <dl class="b-stats">
+              <div><dt>Eventos</dt><dd id="b-events"><!--EVENTS_COUNT-->5<!--/EVENTS_COUNT--></dd></div>
+              <div><dt>Desde</dt><dd><!--EVENTS_SINCE-->2024<!--/EVENTS_SINCE--></dd></div>
+              <div><dt>Base</dt><dd>Belém, PA</dd></div>
+            </dl>
+            <div class="b-band" aria-label="Papéis em eventos"><span class="r1">Palestrante</span><span class="r2">Organizador</span><span class="r3">Participante</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- FAIXA -->
+  <div class="marquee" aria-label="Assinatura: Raízes paraenses. Pensamento global. Tecnologia com propósito.">
+    <div class="track">
+      <div class="group">
+        <span>Raízes paraenses.</span><i></i><span>Pensamento global.</span><i></i><span>Tecnologia com propósito.</span><i></i><span>Python como início, meio e fim.</span><i></i>
+      </div>
+      <div class="group" aria-hidden="true">
+        <span>Raízes paraenses.</span><i></i><span>Pensamento global.</span><i></i><span>Tecnologia com propósito.</span><i></i><span>Python como início, meio e fim.</span><i></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENTOS -->
+  <section class="section" id="eventos" aria-labelledby="eventos-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="eventos-title">Do palco aos bastidores</h2>
+        <p><!--EVENTS_SUMMARY-->5 eventos entre 2024 e 2026. Palestrando, organizando e aprendendo com a comunidade tech.<!--/EVENTS_SUMMARY--></p>
+      </div>
+
+      <!--EVENTS_TILES--><div class="tiles" role="group" aria-label="Filtrar eventos por papel">
+        <button class="tile" type="button" data-filter="todos" aria-pressed="true"><span class="tile-n">5</span><span class="tile-l">Todos os eventos</span></button>
+        <button class="tile" type="button" data-filter="palestra" aria-pressed="false"><span class="tile-n">2</span><span class="tile-l">Palestras</span></button>
+        <button class="tile" type="button" data-filter="organizacao" aria-pressed="false"><span class="tile-n">2</span><span class="tile-l">Organização</span></button>
+        <button class="tile" type="button" data-filter="participacao" aria-pressed="false"><span class="tile-n">1</span><span class="tile-l">Participação</span></button>
+      </div>
+      <p class="count" id="count" role="status" aria-live="polite">Mostrando 5 eventos.</p><!--/EVENTS_TILES-->
+
+      <!--EVENTS_TIMELINE--><div class="timeline">
+        <div class="year" data-year="2026">
+          <h3 class="year-label">2026</h3>
+          <ol class="events">
+            <li class="event" data-role="palestra" itemscope itemtype="https://schema.org/Event">
+              <div class="stub"><b>25</b><span>abr</span><small>2026</small></div>
+              <div class="ev-body">
+                <span class="ev-role">Palestra</span>
+                <h3 itemprop="name"><a href="/eventos/ia-com-breja-2026/">IA com breja 2026</a></h3>
+                <time class="sr-only" datetime="2026-04-25" itemprop="startDate">25 de abril de 2026</time>
+                <p itemprop="description">Além do Chat: Aplicando IA para acelerar o desenvolvimento de APIs REST com framework Django</p>
+                <p class="place" itemprop="location"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Black Dog Pub - Belém, PA</p>
+                <span class="ev-more" aria-hidden="true">Ver detalhes<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </div>
+            </li>
+            <li class="event" data-role="palestra" itemscope itemtype="https://schema.org/Event">
+              <div class="stub"><b>25</b><span>abr</span><small>2026</small></div>
+              <div class="ev-body">
+                <span class="ev-role">Palestra</span>
+                <h3 itemprop="name"><a href="/eventos/flisol-belem-2026/">Flisol 2026-Belém</a></h3>
+                <time class="sr-only" datetime="2026-04-25" itemprop="startDate">25 de abril de 2026</time>
+                <p itemprop="description">Descubra o Langflow - Construindo IA de Forma Simples e Aberta</p>
+                <p class="place" itemprop="location"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Faci Wyden - Belém, PA</p>
+                <span class="ev-more" aria-hidden="true">Ver detalhes<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="year" data-year="2025">
+          <h3 class="year-label">2025</h3>
+          <ol class="events">
+            <li class="event" data-role="organizacao" itemscope itemtype="https://schema.org/Event">
+              <div class="stub"><b>20</b><span>jul</span><small>2025</small></div>
+              <div class="ev-body">
+                <span class="ev-role">Organização</span>
+                <h3 itemprop="name"><a href="/eventos/python-norte-2025/">Python Norte 2025</a></h3>
+                <time class="sr-only" datetime="2025-07-20" itemprop="startDate">20 de julho de 2025</time>
+                <p itemprop="description">A Maior conferência de Python do Norte do Brasil</p>
+                <p class="place" itemprop="location"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Unama Alcino Cacela - Belém, PA</p>
+                <span class="ev-more" aria-hidden="true">Ver detalhes<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </div>
+            </li>
+            <li class="event" data-role="organizacao" itemscope itemtype="https://schema.org/Event">
+              <div class="stub"><b>07</b><span>jun</span><small>2025</small></div>
+              <div class="ev-body">
+                <span class="ev-role">Organização</span>
+                <h3 itemprop="name"><a href="/eventos/devopsdays-2025/">DevOpsDay Belém 2025</a></h3>
+                <time class="sr-only" datetime="2025-06-07" itemprop="startDate">7 de junho de 2025</time>
+                <p itemprop="description">DevOpsDays Belém - 07 de Junho de 2025!</p>
+                <p class="place" itemprop="location"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Unama Alcino Cacela - Belém, PA</p>
+                <span class="ev-more" aria-hidden="true">Ver detalhes<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="year" data-year="2024">
+          <h3 class="year-label">2024</h3>
+          <ol class="events">
+            <li class="event" data-role="participacao" itemscope itemtype="https://schema.org/Event">
+              <div class="stub"><b>16</b><span>out</span><small>2024</small></div>
+              <div class="ev-body">
+                <span class="ev-role">Participação</span>
+                <h3 itemprop="name"><a href="/eventos/python-brasil-2024/">Python Brasil 2024</a></h3>
+                <time class="sr-only" datetime="2024-10-16" itemprop="startDate">16 de outubro de 2024</time>
+                <p itemprop="description">Minha primeira participação na Python Brasil, a maior conferência de Python do Brasil!</p>
+                <p class="place" itemprop="location"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Edificio Bolsa do Rio - Rio de Janeiro, RJ</p>
+                <span class="ev-more" aria-hidden="true">Ver detalhes e fotos<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+      </div><!--/EVENTS_TIMELINE-->
+
+      <div class="invite">
+        <p>Quer essa energia no palco ou nos bastidores do seu evento?</p>
+        <a class="btn btn-main" href="#contato">Falar comigo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="section" id="galeria" aria-labelledby="galeria-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="galeria-title">Registros do caminho</h2>
+        <p>Palco, plateia e bastidores: fotos dos eventos em que estive. Toque ou clique para ampliar.</p>
+      </div>
+      <!--GALLERY_FILTERS--><div class="gal-filters" role="group" aria-label="Filtrar fotos por papel">
+        <button class="gchip" type="button" data-gf="todos" aria-pressed="true">Tudo</button>
+        <button class="gchip" type="button" data-gf="participacao" aria-pressed="false">Participação</button>
+      </div><!--/GALLERY_FILTERS-->
+      <!--GALLERY_TILES--><div class="mosaic" id="mosaic" data-group>
+        <figure class="shot s-big shot-startup" data-role="comunidade" data-title="Startup Summit" data-place="Ao lado de um robô" data-label="Comunidade">
+          <button class="shot-btn" type="button" aria-label="Ampliar foto: Startup Summit">
+            <img src="/assets/thalyson-evento.jpg" alt="Thalyson ao lado de um robô no Startup Summit" loading="lazy" decoding="async" onerror="this.closest('.shot').remove()">
+            <span class="shot-cap"><span class="shot-role">Comunidade</span><strong>Startup Summit</strong><small>Ao lado de um robô</small></span>
+          </button>
+        </figure>
+        <figure class="shot s-tall" data-role="participacao" data-title="Python Brasil 2024" data-place="No painel da Python Brasil, no Rio." data-label="Participação">
+          <button class="shot-btn" type="button" aria-label="Ampliar foto: Python Brasil 2024">
+            <img src="/assets/python-brasil-2024/IMG_3637.jpg" alt="Thalyson posa diante do painel da Python Brasil 2024, no Rio de Janeiro." loading="lazy" decoding="async" onerror="this.closest('.shot').remove()">
+            <span class="shot-cap"><span class="shot-role">Participação</span><strong>Python Brasil 2024</strong><small>No painel da Python Brasil, no Rio.</small></span>
+          </button>
+        </figure>
+        <figure class="shot" data-role="participacao" data-title="Python Brasil 2024" data-place="Uma palestra sobre Langflow e RAG." data-label="Participação">
+          <button class="shot-btn" type="button" aria-label="Ampliar foto: Python Brasil 2024">
+            <img src="/assets/python-brasil-2024/IMG_3615.jpg" alt="Palestra sobre Langflow e RAG na Python Brasil 2024, com o público acompanhando." loading="lazy" decoding="async" onerror="this.closest('.shot').remove()">
+            <span class="shot-cap"><span class="shot-role">Participação</span><strong>Python Brasil 2024</strong><small>Uma palestra sobre Langflow e RAG.</small></span>
+          </button>
+        </figure>
+        <figure class="shot" data-role="participacao" data-title="Python Brasil 2024" data-place="Um registro com amigos da comunidade." data-label="Participação">
+          <button class="shot-btn" type="button" aria-label="Ampliar foto: Python Brasil 2024">
+            <img src="/assets/python-brasil-2024/encontro-python-brasil-rio-2024.jpg" alt="Thalyson e amigos reunidos em uma selfie durante a Python Brasil 2024." loading="lazy" decoding="async" onerror="this.closest('.shot').remove()">
+            <span class="shot-cap"><span class="shot-role">Participação</span><strong>Python Brasil 2024</strong><small>Um registro com amigos da comunidade.</small></span>
+          </button>
+        </figure>
+      </div><!--/GALLERY_TILES-->
+      <p class="gal-empty" id="gal-empty" hidden>Ainda não há fotos nesse filtro.</p>
+      <div class="gal-more">
+        <a class="btn btn-ghost" href="https://www.instagram.com/itkcah.py" target="_blank" rel="noopener">Mais registros no Instagram <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PYBAR E AFTERS -->
+  <section class="section" id="pybar" aria-labelledby="pybar-title">
+    <div class="wrap">
+      <div class="pb-top">
+        <div class="pb-copy">
+          <h2 id="pybar-title">A palestra acaba. A conversa começa.</h2>
+          <p>O PyBar e os afters são onde as conexões acontecem de verdade. Sem slide e sem cronômetro: só gente trocando ideia, tirando dúvida e descobrindo quem está por trás do código.</p>
+          <a class="btn btn-main" href="#contato">Bora trocar uma ideia</a>
+        </div>
+        <div class="neon-wall" id="neon-wall" role="img" aria-label="Letreiro de neon com as palavras PyBar e afters, aberto até a última conversa">
+          <p class="neon neon-main" aria-hidden="true">Py<span class="fl">Bar</span></p>
+          <p class="neon neon-sub" aria-hidden="true">afters</p>
+          <p class="neon-open" aria-hidden="true"><i></i>aberto até a última conversa</p>
+        </div>
+      </div>
+
+      <div class="pb-body" id="pb-body">
+        <div class="wall-head">
+          <h3>Fotos do PyBar e dos afters</h3>
+          <p>Sem pose e sem slide: a resenha como ela é. Toque numa foto para ampliar.</p>
+        </div>
+        <div class="wall" id="wall" data-group>
+          <figure class="pol" data-role="pybar" data-title="Resenha" data-place="" data-label="PyBar">
+            <button class="pol-btn" type="button" aria-label="Ampliar foto: Resenha">
+              <span class="ph"><img src="/assets/pybar/pybar-1.jpg" alt="Foto descontraída no PyBar" loading="eager" decoding="async" onerror="this.closest('.pol').remove()"></span>
+              <span class="pol-cap">Resenha<small>PyBar</small></span>
+            </button>
+          </figure>
+          <figure class="pol" data-role="after" data-title="Mesa cheia" data-place="" data-label="After">
+            <button class="pol-btn" type="button" aria-label="Ampliar foto: Mesa cheia">
+              <span class="ph"><img src="/assets/pybar/after-1.jpg" alt="Foto descontraída em um after" loading="eager" decoding="async" onerror="this.closest('.pol').remove()"></span>
+              <span class="pol-cap">Mesa cheia<small>After</small></span>
+            </button>
+          </figure>
+          <figure class="pol" data-role="pybar" data-title="Papo de corredor" data-place="" data-label="PyBar">
+            <button class="pol-btn" type="button" aria-label="Ampliar foto: Papo de corredor">
+              <span class="ph"><img src="/assets/pybar/pybar-2.jpg" alt="Foto descontraída no PyBar" loading="eager" decoding="async" onerror="this.closest('.pol').remove()"></span>
+              <span class="pol-cap">Papo de corredor<small>PyBar</small></span>
+            </button>
+          </figure>
+          <div class="comanda-wrap">
+            <aside class="comanda" aria-label="Comanda da noite: como uma conexão nasce">
+              <div class="cm-head"><b>Comanda da noite</b><span>PyBar + afters</span></div>
+              <ol class="cm-list">
+                <li><span>Palestra</span><i></i>a ideia</li>
+                <li><span>Corredor</span><i></i>a pergunta</li>
+                <li><span>PyBar</span><i></i>a conversa</li>
+                <li><span>After</span><i></i>a conexão</li>
+                <li><span>Depois</span><i></i>o projeto</li>
+              </ol>
+              <div class="cm-foot"><span>Total</span><span>conexões que duram</span></div>
+            </aside>
+          </div>
+          <figure class="pol" data-role="after" data-title="Última rodada" data-place="" data-label="After">
+            <button class="pol-btn" type="button" aria-label="Ampliar foto: Última rodada">
+              <span class="ph"><img src="/assets/pybar/after-2.jpg" alt="Foto descontraída em um after" loading="eager" decoding="async" onerror="this.closest('.pol').remove()"></span>
+              <span class="pol-cap">Última rodada<small>After</small></span>
+            </button>
+          </figure>
+          <figure class="pol" data-role="pybar" data-title="Troca de ideia" data-place="" data-label="PyBar">
+            <button class="pol-btn" type="button" aria-label="Ampliar foto: Troca de ideia">
+              <span class="ph"><img src="/assets/pybar/pybar-3.jpg" alt="Foto descontraída no PyBar" loading="eager" decoding="async" onerror="this.closest('.pol').remove()"></span>
+              <span class="pol-cap">Troca de ideia<small>PyBar</small></span>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PALESTRAS -->
+  <section class="section" id="palestras" aria-labelledby="palestras-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="palestras-title">Sobre o que eu falo</h2>
+        <p>Temas que levo para palcos, meetups e comunidades.</p>
+      </div>
+      <div class="talks">
+        <article class="talk">
+          <h3>Além do Chat</h3>
+          <p>Aplicando IA para acelerar o desenvolvimento de APIs REST com framework Django.</p>
+          <p class="where"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Apresentada no IA com breja 2026</p>
+        </article>
+        <article class="talk">
+          <h3>Langflow</h3>
+          <p>Construindo IA de forma simples e aberta, com uma ferramenta open source.</p>
+          <p class="where"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Apresentada no Flisol 2026 Belém</p>
+        </article>
+        <article class="talk">
+          <h3>Python como início, meio e fim</h3>
+          <p>A linguagem que conecta o meu trabalho, de APIs e automação a IA e comunidade.</p>
+          <p class="where open"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Disponível para o seu evento</p>
+        </article>
+        <article class="talk">
+          <h3>Aprender e compartilhar</h3>
+          <p>Como transformar curiosidade em conhecimento, conhecimento em soluções e soluções em oportunidades.</p>
+          <p class="where open"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Disponível para o seu evento</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="section" id="sobre" aria-labelledby="sobre-title">
+    <div class="wrap about-grid">
+      <div>
+        <div class="head">
+          <h2 id="sobre-title">Natural do Pará, movido pela curiosidade</h2>
+        </div>
+        <div class="prose">
+          <p>Sou movido pela curiosidade, pelo aprendizado contínuo e pela vontade de construir algo significativo. Acredito na tecnologia como <strong>instrumento de transformação, autonomia e desenvolvimento</strong>.</p>
+          <p>Além do código, valorizo as conexões humanas, a família, o compartilhamento de conhecimento e as experiências que ampliam minha visão de mundo. Busco evoluir constantemente, tanto como profissional quanto como pessoa.</p>
+          <p>Raízes paraenses, pensamento global. Da Amazônia para o mundo, construindo através da tecnologia.</p>
+        </div>
+      </div>
+
+      <div class="term" role="img" aria-label="Terminal com os comandos whoami e cat sobre.txt">
+        <div class="term-bar"><i></i><i></i><i></i><span>thalyson@tech:~</span></div>
+        <div class="term-body">
+          <p class="cmd">$ whoami</p>
+          <p class="out">thalyson-wilker</p>
+          <p class="cmd">$ cat sobre.txt</p>
+          <p class="out">Desenvolvedor de software paraense,</p>
+          <p class="out">apaixonado por tecnologia, IA e inovação.</p>
+          <p class="cmd">$ echo $FOCO</p>
+          <p class="out">Python, Django, APIs REST, IA e LLMs,</p>
+          <p class="out">Open Source, Comunidades Tech</p>
+          <p class="cmd">$ echo $ASSINATURA</p>
+          <p class="out">Raízes paraenses. Pensamento global.</p>
+          <p class="out">Tecnologia com propósito.</p>
+          <p class="cmd">$ <span class="cur"></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATUAÇÃO -->
+  <section class="section" id="foco" aria-labelledby="foco-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="foco-title">Onde eu atuo</h2>
+        <p>Mais do que escrever código, busco resolver problemas. Transformo ideias em soluções.</p>
+      </div>
+      <div class="bento">
+        <article class="cell b-7">
+          <div class="cell-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
+          <h3>Engenharia de Software</h3>
+          <p>Tecnologia com propósito, engenharia com responsabilidade. APIs REST e sistemas web construídos para necessidades reais.</p>
+          <div class="chips"><span>Python</span><span>Django</span><span>APIs REST</span></div>
+        </article>
+        <article class="cell b-5">
+          <div class="cell-icon y"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+          <h3>Inteligência Artificial</h3>
+          <p>IA aplicada ao desenvolvimento, indo além do chat.</p>
+          <div class="chips"><span>LLMs</span><span>Langflow</span></div>
+        </article>
+        <article class="cell b-4">
+          <div class="cell-icon l"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.6 1.2 1.4 1.4 2.1h4.2c.2-.7.7-1.5 1.4-2.1A6 6 0 0 0 12 3z"/></svg></div>
+          <h3>Empreendedorismo</h3>
+          <p>Enxergo oportunidades onde existem problemas a serem resolvidos.</p>
+        </article>
+        <article class="cell b-4">
+          <div class="cell-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5L20 15M20 20v-5h-5"/></svg></div>
+          <h3>Automação</h3>
+          <p>Conecto engenharia de software, automação e visão de negócio.</p>
+        </article>
+        <article class="cell b-4">
+          <div class="cell-icon y"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3 3 0 0 1 0 5.6M18 14.3c2 .8 3 2.7 3 5.7"/></svg></div>
+          <h3>Comunidade</h3>
+          <p>Palestras, organização de eventos e o prazer de compartilhar o que aprendo.</p>
+          <div class="chips"><span>Open Source</span><span>Eventos</span></div>
+        </article>
+        <article class="cell cell-wide b-12">
+          <div class="cell-icon l"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg></div>
+          <div>
+            <h3>Inovação</h3>
+            <p>Quero criar soluções que tenham valor além do código.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRASES -->
+  <section class="section" id="manifesto" aria-labelledby="manifesto-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="manifesto-title">Frases que me guiam</h2>
+        <p>O que penso sobre tecnologia, negócios, aprendizado e o lugar de onde eu venho.</p>
+      </div>
+      <div class="quotes">
+        <div class="tabs" role="tablist" aria-label="Temas das frases" id="tabs">
+          <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" type="button">Tecnologia</button>
+          <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" type="button">Empreendedorismo</button>
+          <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" type="button">Desenvolvimento pessoal</button>
+          <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" type="button">Identidade e comunidade</button>
+          <button class="tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1" type="button">Visão de futuro</button>
+        </div>
+        <div>
+          <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+            <h3>Tecnologia</h3>
+            <p>Mais do que escrever código, busco resolver problemas.</p>
+            <p>Tecnologia com propósito, engenharia com responsabilidade.</p>
+            <p>Construo soluções para necessidades reais.</p>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
+            <h3>Empreendedorismo</h3>
+            <p>Transformo curiosidade em conhecimento, conhecimento em soluções e soluções em oportunidades.</p>
+            <p>Acredito na liberdade de construir o próprio caminho.</p>
+            <p>Enxergo oportunidades onde existem problemas a serem resolvidos.</p>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3">
+            <h3>Desenvolvimento pessoal</h3>
+            <p>Aprender continuamente é minha maneira de evoluir.</p>
+            <p>O conhecimento ganha valor quando é compartilhado.</p>
+            <p>Busco evolução, não perfeição.</p>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4">
+            <h3>Identidade e comunidade</h3>
+            <p>Raízes paraenses, pensamento global.</p>
+            <p>Da Amazônia para o mundo, construindo através da tecnologia.</p>
+            <p>Acredito no potencial da tecnologia para transformar a realidade da nossa região.</p>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5">
+            <h3>Visão de futuro</h3>
+            <p>Construir, aprender, compartilhar e evoluir.</p>
+            <p>Quero criar soluções que tenham valor além do código.</p>
+            <p>Meu objetivo não é apenas crescer profissionalmente, mas construir uma vida com autonomia, propósito e significado.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VÍDEOS -->
+  <section class="section" id="videos" aria-labelledby="videos-title">
+    <div class="wrap video-grid">
+      <div class="video-copy">
+        <h2 id="videos-title">Python com Thalyson</h2>
+        <p>Meu canal no YouTube é um espaço para aprender e trocar ideias sobre tecnologia. Me acompanhe também por lá.</p>
+        <a class="btn btn-main" href="https://www.youtube.com/@pythoncomthalyson/videos" target="_blank" rel="noopener">
+          Assistir aos vídeos
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <div class="term py-term" role="img" aria-label="Terminal Python executando a função compartilhar">
+        <div class="term-bar"><i></i><i></i><i></i><span>python</span></div>
+        <div class="term-body">
+          <p><span class="c">&gt;&gt;&gt; </span><span class="kw">def</span> compartilhar():</p>
+          <p><span class="c">...     </span><span class="kw">return</span> <span class="s">"Aprender e compartilhar."</span></p>
+          <p><span class="c">...</span></p>
+          <p><span class="c">&gt;&gt;&gt; </span>compartilhar()</p>
+          <p><span class="s">'Aprender e compartilhar.'</span></p>
+          <p><span class="c">&gt;&gt;&gt; </span><span class="cur"></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contact" id="contato" aria-labelledby="contato-title">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="contato-title">Vamos construir algo juntos?</h2>
+        <p>Palestras, organização de eventos, colaborações e conversas sobre Python e IA. O caminho mais rápido é pelo LinkedIn.</p>
+        <div class="cta-btns">
+          <a class="btn btn-dark" href="https://linkedin.com/in/thalysonwilker" target="_blank" rel="noopener">LinkedIn <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <a class="btn btn-line" href="https://github.com/thalisonwilker" target="_blank" rel="noopener">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <a class="btn btn-line" href="https://www.instagram.com/itkcah.py" target="_blank" rel="noopener">Instagram <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <a class="btn btn-line" href="https://www.youtube.com/@pythoncomthalyson/videos" target="_blank" rel="noopener">YouTube <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#inicio" aria-label="thalyson.tech, voltar ao início">thalyson.tech</a>
+        <p class="sign">Raízes paraenses. Pensamento global. Tecnologia com propósito.</p>
+      </div>
+      <nav aria-label="Redes sociais">
+        <a href="https://linkedin.com/in/thalysonwilker" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/itkcah.py" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://github.com/thalisonwilker" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.youtube.com/@pythoncomthalyson/videos" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </div>
+    <p class="copy">2026 Thalyson Wilker. Feito em Belém, Pará.</p>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Galeria de fotos">
+  <figure class="lb-fig">
+    <div class="lb-stage">
+      <img id="lb-img" alt="">
+      <button class="lb-x" id="lb-close" type="button" aria-label="Fechar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Foto anterior"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Próxima foto"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <figcaption class="lb-info">
+      <span class="lb-role" id="lb-role"></span>
+      <strong class="lb-title" id="lb-title"></strong>
+      <span class="lb-place" id="lb-place"></span>
+      <span class="lb-count" id="lb-count"></span>
+    </figcaption>
+  </figure>
+</dialog>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+
+  /* Menu mobile */
+  var btn = document.getElementById('menu-btn');
+  var nav = document.getElementById('nav');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  });
+
+  /* Filtro de eventos */
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+  var events = Array.prototype.slice.call(document.querySelectorAll('.event'));
+  var years = Array.prototype.slice.call(document.querySelectorAll('.year'));
+  var count = document.getElementById('count');
+  var labels = { todos: 'eventos', palestra: 'palestras', organizacao: 'eventos de organização', participacao: 'participações' };
+
+  tiles.forEach(function (t) {
+    var f = t.getAttribute('data-filter');
+    var n = f === 'todos' ? events.length : events.filter(function (e) { return e.getAttribute('data-role') === f; }).length;
+    t.querySelector('.tile-n').textContent = n;
+  });
+
+  function applyFilter(role) {
+    var shown = 0;
+    tiles.forEach(function (t) { t.setAttribute('aria-pressed', String(t.getAttribute('data-filter') === role)); });
+    events.forEach(function (e) {
+      var ok = role === 'todos' || e.getAttribute('data-role') === role;
+      e.hidden = !ok;
+      if (ok) shown++;
+    });
+    years.forEach(function (y) { y.hidden = !y.querySelector('.event:not([hidden])'); });
+    count.textContent = 'Mostrando ' + shown + ' ' + (labels[role] || 'eventos') + '.';
+  }
+  tiles.forEach(function (t) { t.addEventListener('click', function () { applyFilter(t.getAttribute('data-filter')); }); });
+
+  /* Abas de frases */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  function selectTab(i, focus) {
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      panels[k].hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(i, false); });
+    t.addEventListener('keydown', function (e) {
+      var k = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') k = (i + 1) % tabs.length;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') k = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') k = 0;
+      if (e.key === 'End') k = tabs.length - 1;
+      if (k !== null) { e.preventDefault(); selectTab(k, true); }
+    });
+  });
+  selectTab(0, false);
+
+  /* Contagem de eventos no crachá */
+  var be = document.getElementById('b-events');
+  if (be) be.textContent = events.length;
+
+  /* Inclinação do crachá com o mouse */
+  var tilt = document.getElementById('badge-tilt');
+  var lan = document.querySelector('.lanyard');
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (tilt && lan && fine && !calm) {
+    lan.addEventListener('pointermove', function (e) {
+      var r = tilt.getBoundingClientRect();
+      var x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      var y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      tilt.classList.add('live');
+      tilt.style.setProperty('--ry', ((x - .5) * 16).toFixed(2) + 'deg');
+      tilt.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg');
+      tilt.style.setProperty('--sx', Math.round(x * 100) + '%');
+      tilt.style.setProperty('--sy', Math.round(y * 100) + '%');
+    });
+    lan.addEventListener('pointerleave', function () {
+      tilt.classList.remove('live');
+      tilt.style.removeProperty('--rx'); tilt.style.removeProperty('--ry');
+      tilt.style.removeProperty('--sx'); tilt.style.removeProperty('--sy');
+    });
+  }
+
+  /* Galeria */
+  var gchips = Array.prototype.slice.call(document.querySelectorAll('.gchip'));
+  var galEmpty = document.getElementById('gal-empty');
+  function mosaicShots() { return Array.prototype.slice.call(document.querySelectorAll('#mosaic .shot')); }
+  gchips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.getAttribute('data-gf'), n = 0;
+      gchips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); });
+      mosaicShots().forEach(function (x) {
+        var ok = f === 'todos' || x.getAttribute('data-role') === f;
+        x.hidden = !ok;
+        if (ok) n++;
+      });
+      galEmpty.hidden = n > 0;
+    });
+  });
+
+  /* Visualizador de fotos (galeria e mural do PyBar) */
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lb-img');
+  var lbRole = document.getElementById('lb-role');
+  var lbTitle = document.getElementById('lb-title');
+  var lbPlace = document.getElementById('lb-place');
+  var lbCount = document.getElementById('lb-count');
+  var cur = 0, group = null, opener = null;
+  var roleColor = { palestra: '#B4E68A', organizacao: '#FFC83D', participacao: '#C7A6FF', comunidade: '#F3ECDD', pybar: '#C7A6FF', after: '#FFC83D' };
+
+  function groupShots() {
+    if (!group) return [];
+    return Array.prototype.slice.call(group.querySelectorAll('.shot, .pol')).filter(function (x) { return !x.hidden; });
+  }
+  function showAt(i) {
+    var list = groupShots();
+    if (!list.length) return;
+    cur = (i + list.length) % list.length;
+    var f = list[cur], img = f.querySelector('img');
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt;
+    lbRole.textContent = f.getAttribute('data-label');
+    lbRole.style.background = roleColor[f.getAttribute('data-role')] || '#F3ECDD';
+    lbTitle.textContent = f.getAttribute('data-title');
+    lbPlace.textContent = f.getAttribute('data-place') || '';
+    lbPlace.hidden = !lbPlace.textContent;
+    lbCount.textContent = (cur + 1) + ' / ' + list.length;
+  }
+  function openAt(fig) {
+    if (!lb || typeof lb.showModal !== 'function') return;
+    group = fig.closest('[data-group]');
+    opener = fig.querySelector('button');
+    showAt(groupShots().indexOf(fig));
+    lb.showModal();
+    document.documentElement.classList.add('lb-open');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.shot-btn, .pol-btn');
+    if (b) openAt(b.closest('.shot, .pol'));
+  });
+  if (lb) {
+    document.getElementById('lb-close').addEventListener('click', function () { lb.close(); });
+    document.getElementById('lb-prev').addEventListener('click', function () { showAt(cur - 1); });
+    document.getElementById('lb-next').addEventListener('click', function () { showAt(cur + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+    lb.addEventListener('close', function () {
+      document.documentElement.classList.remove('lb-open');
+      if (opener) opener.focus();
+    });
+    lb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); showAt(cur - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); showAt(cur + 1); }
+    });
+    var sx = null;
+    lb.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+    lb.addEventListener('pointerup', function (e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx; sx = null;
+      if (Math.abs(dx) > 60 && e.target.closest('.lb-stage') && !e.target.closest('button')) showAt(dx < 0 ? cur + 1 : cur - 1);
+    });
+  }
+
+  /* Mural do PyBar: só aparece quando houver pelo menos uma foto */
+  var pbBody = document.getElementById('pb-body');
+  var pbImgs = pbBody ? Array.prototype.slice.call(pbBody.querySelectorAll('.pol img')) : [];
+  if (pbBody && pbImgs.length) {
+    pbBody.hidden = true;
+    var reveal = function () { pbBody.hidden = false; };
+    pbImgs.forEach(function (im) {
+      if (im.complete && im.naturalWidth) reveal();
+      else im.addEventListener('load', reveal, { once: true });
+    });
+  }
+
+  /* Letreiro de neon: pisca uma vez ao aparecer */
+  var neon = document.getElementById('neon-wall');
+  if (neon && 'IntersectionObserver' in window) {
+    var nio = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { neon.classList.add('lit'); nio.disconnect(); }
+    }, { threshold: .5 });
+    nio.observe(neon);
+  }
+
+  /* Seção ativa no menu */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]:not(.nav-cta)'));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && map[en.target.id]) {
+          links.forEach(function (a) { a.removeAttribute('aria-current'); });
+          map[en.target.id].setAttribute('aria-current', 'true');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+})();
+</script>
+</body>
 </html>
