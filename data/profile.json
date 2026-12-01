@@ -1,0 +1,32 @@
+{
+  "name": "Thalyson Wilker",
+  "jobTitle": "Desenvolvedor de software",
+  "tagline": "Desenvolvedor por profissão, curioso por natureza e empreendedor por propósito.",
+  "signature": "Raízes paraenses. Pensamento global. Tecnologia com propósito.",
+  "summary": "Thalyson Wilker é um desenvolvedor de software paraense, de Belém (PA), que trabalha com Python, Django, APIs REST, inteligência artificial e automação. Também é empreendedor, palestrante e participa de comunidades de tecnologia.",
+  "location": { "city": "Belém", "region": "PA", "country": "BR" },
+  "image": "assets/thalyson-evento.jpg",
+  "knowsAbout": ["Python", "Django", "APIs REST", "Inteligência Artificial", "LLMs", "Langflow", "Open Source", "Automação", "Comunidades de tecnologia"],
+  "areas": [
+    { "title": "Engenharia de Software", "description": "APIs REST e sistemas web construídos para necessidades reais, com Python e Django." },
+    { "title": "Inteligência Artificial", "description": "IA aplicada ao desenvolvimento, indo além do chat, com LLMs e Langflow." },
+    { "title": "Empreendedorismo", "description": "Enxergar oportunidades onde existem problemas a serem resolvidos." },
+    { "title": "Automação", "description": "Conectar engenharia de software, automação e visão de negócio." },
+    { "title": "Comunidade", "description": "Palestras, organização de eventos e compartilhamento do que aprende." },
+    { "title": "Inovação", "description": "Criar soluções que tenham valor além do código." }
+  ],
+  "talks": [
+    { "title": "Além do Chat", "description": "Aplicando IA para acelerar o desenvolvimento de APIs REST com framework Django." },
+    { "title": "Langflow", "description": "Construindo IA de forma simples e aberta, com uma ferramenta open source." },
+    { "title": "Python como início, meio e fim", "description": "A linguagem que conecta o meu trabalho, de APIs e automação a IA e comunidade." },
+    { "title": "Aprender e compartilhar", "description": "Como transformar curiosidade em conhecimento, conhecimento em soluções e soluções em oportunidades." }
+  ],
+  "pybar": "O PyBar e os afters são os momentos depois das palestras, sem slide e sem cronômetro, em que as pessoas trocam ideia, tiram dúvidas e descobrem quem está por trás do código. É onde as conexões da comunidade tech acontecem de verdade.",
+  "links": {
+    "linkedin": "https://linkedin.com/in/thalysonwilker",
+    "github": "https://github.com/thalisonwilker",
+    "instagram": "https://www.instagram.com/itkcah.py",
+    "youtube": "https://www.youtube.com/@pythoncomthalyson/videos"
+  },
+  "youtubeChannel": "https://www.youtube.com/@pythoncomthalyson"
+}

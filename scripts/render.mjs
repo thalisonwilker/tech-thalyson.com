@@ -1,13 +1,13 @@
 // Geração de HTML a partir de data/events.json.
 // Usado por scripts/build.mjs para montar a home e as páginas de cada evento.
 
-export const SITE = 'https://tech.thalyson.com';
+import {
+  SITE, OG_IMAGE, OG_ALT, esc, roleKey, sortEvents, photosOf, dateParts, dateLabel, clip, eventUrl, sentence,
+} from './common.mjs';
+import { eventGraph, faqItems, homeGraph, jsonLdScript } from './seo.mjs';
 
-export const esc = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-}[char]));
+export { SITE, esc, roleKey, sortEvents, photosOf, dateLabel };
 
-const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const ROLE_ORDER = ['palestra', 'organizacao', 'participacao'];
 const TILE_LABEL = {
   todos: 'Todos os eventos', palestra: 'Palestras', organizacao: 'Organização', participacao: 'Participação',
@@ -20,21 +20,6 @@ const ICON_PIN = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path
 const ICON_ARROW = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const ICON_CAL = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>';
 
-export const roleKey = (type = '') => type
-  .normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
-
-export const sortEvents = (events) => [...events].sort((a, b) => b.date.localeCompare(a.date));
-export const photosOf = (event) => [event.primaryImage, ...(event.images || [])].filter(Boolean);
-
-const dateParts = (iso) => {
-  const [year, month, day] = iso.split('-');
-  return { year, day, month: MONTHS[Number(month) - 1] };
-};
-
-export const dateLabel = (iso) => new Intl.DateTimeFormat('pt-BR', {
-  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
-}).format(new Date(`${iso}T12:00:00Z`));
-
 /* ---------- Home: eventos ---------- */
 
 function eventCard(event) {
@@ -42,14 +27,14 @@ function eventCard(event) {
   const { year, day, month } = dateParts(event.date);
   const hasPhotos = photosOf(event).length > 0;
   return `
-            <li class="event" data-role="${esc(role)}" itemscope itemtype="https://schema.org/Event">
+            <li class="event" data-role="${esc(role)}">
               <div class="stub"><b>${day}</b><span>${month}</span><small>${year}</small></div>
               <div class="ev-body">
                 <span class="ev-role">${esc(event.type)}</span>
-                <h3 itemprop="name"><a href="/eventos/${esc(event.slug)}/">${esc(event.title)}</a></h3>
-                <time class="sr-only" datetime="${esc(event.date)}" itemprop="startDate">${esc(dateLabel(event.date))}</time>
-                <p itemprop="description">${esc(event.description)}</p>
-                <p class="place" itemprop="location">${ICON_PIN}${esc(event.location)}</p>
+                <h4><a href="/eventos/${esc(event.slug)}/">${esc(event.title)}</a></h4>
+                <time class="sr-only" datetime="${esc(event.date)}">${esc(dateLabel(event.date))}</time>
+                <p>${esc(event.description)}</p>
+                <p class="place">${ICON_PIN}${esc(event.location)}</p>
                 <span class="ev-more" aria-hidden="true">${hasPhotos ? 'Ver detalhes e fotos' : 'Ver detalhes'}${ICON_ARROW}</span>
               </div>
             </li>`;
@@ -156,7 +141,22 @@ function fill(html, name, content) {
   return html.replace(pattern, () => `<!--${name}-->${content}<!--/${name}-->`);
 }
 
-export function fillHome(html, events, { exists } = {}) {
+const linkify = (text) => esc(text).replace(
+  /https?:\/\/[^\s<]+?(?=[.,;)]*(?:\s|$))/g,
+  (url) => `<a href="${url}" target="_blank" rel="noopener">${url.replace(/^https?:\/\//, '')}</a>`,
+);
+
+export function renderFaq(events, profile) {
+  const cards = faqItems(events, profile).map(({ q, a }) => `        <article class="talk">
+          <h3>${esc(q)}</h3>
+          <p>${linkify(a)}</p>
+        </article>`).join('\n');
+  return `<div class="talks">
+${cards}
+      </div>`;
+}
+
+export function fillHome(html, events, { exists, profile } = {}) {
   const items = galleryItems(events, exists);
   const years = events.map((event) => event.date.slice(0, 4));
   let out = html;
@@ -167,10 +167,12 @@ export function fillHome(html, events, { exists } = {}) {
   out = fill(out, 'GALLERY_TILES', renderGalleryTiles(items));
   out = fill(out, 'EVENTS_COUNT', String(events.length));
   out = fill(out, 'EVENTS_SINCE', years.sort()[0]);
+  out = fill(out, 'JSONLD_GRAPH', jsonLdScript(homeGraph(events, profile)));
+  out = fill(out, 'FAQ', renderFaq(events, profile));
   return out;
 }
 
-/* ---------- Páginas de evento ---------- */
+/* ---------- Molde das páginas internas (evento e 404) ---------- */
 
 const NAV = `<a href="/#eventos">Eventos</a>
       <a href="/#galeria">Galeria</a>
@@ -187,49 +189,42 @@ const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
 
 const MENU_SCRIPT = `(function(){var b=document.getElementById('menu-btn'),n=document.getElementById('nav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',String(o))});n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded','false')}})})();`;
 
-export function renderEventPage(event) {
-  const role = roleKey(event.type);
-  const { year, day, month } = dateParts(event.date);
-  const photos = photosOf(event);
-  const url = `${SITE}/eventos/${event.slug}/`;
-  const gallery = photos.map((photo) => `
-        <a href="/${esc(photo.src)}" target="_blank" rel="noopener noreferrer">
-          <figure><img src="/${esc(photo.src)}" alt="${esc(photo.alt)}" loading="lazy" decoding="async"><figcaption>${esc(photo.caption || photo.alt)}</figcaption></figure>
-        </a>`).join('');
-  const jsonLd = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'Event',
-    name: event.title,
-    startDate: event.date,
-    eventStatus: 'https://schema.org/EventCompleted',
-    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    location: { '@type': 'Place', name: event.location },
-    description: event.description,
-    image: photos.map((photo) => `${SITE}/${photo.src}`),
-    organizer: { '@type': 'Person', name: 'Thalyson Wilker', url: `${SITE}/` },
-  }).replace(/</g, '\\u003c');
-
+function page({
+  title, description, canonical, robots = 'index, follow, max-image-preview:large', ogType = 'article',
+  image, imageAlt, imageSize = false, jsonLd = '', main, profile,
+}) {
+  const social = canonical ? `
+<link rel="alternate" hreflang="pt-BR" href="${canonical}">
+<link rel="alternate" hreflang="x-default" href="${canonical}">
+<meta property="og:url" content="${canonical}">` : '';
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(event.title)} | thalyson.tech</title>
-<meta name="description" content="${esc(event.description)}">
-<meta name="author" content="Thalyson Wilker">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#170B26">
-<link rel="canonical" href="${url}">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="author" content="${esc(profile.name)}">
+<meta name="robots" content="${robots}">
+<meta name="theme-color" content="#170B26">${canonical ? `
+<link rel="canonical" href="${canonical}">` : ''}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="article">
+<meta property="og:type" content="${ogType}">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="${esc(event.title)} | thalyson.tech">
-<meta property="og:description" content="${esc(event.description)}">
-<meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/${esc(photos[0] ? photos[0].src : 'assets/thalyson-evento.jpg')}">
+<meta property="og:site_name" content="thalyson.tech">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">${social}
+<meta property="og:image" content="${esc(image)}">
+<meta property="og:image:alt" content="${esc(imageAlt)}">${imageSize ? `
+<meta property="og:image:width" content="${OG_IMAGE.width}">
+<meta property="og:image:height" content="${OG_IMAGE.height}">` : ''}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${esc(image)}">
 ${FONTS}
 <link rel="stylesheet" href="/styles.css">
-<script type="application/ld+json">${jsonLd}</script>
+${jsonLd}
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -248,7 +243,47 @@ ${FONTS}
 </header>
 
 <main id="conteudo">
-  <section class="ep-hero" aria-labelledby="ep-title">
+${main}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="/" aria-label="thalyson.tech, início">thalyson.tech</a>
+        <p class="sign">${esc(profile.signature)}</p>
+      </div>
+      <nav aria-label="Redes sociais">
+        <a href="${esc(profile.links.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="${esc(profile.links.instagram)}" target="_blank" rel="noopener">Instagram</a>
+        <a href="${esc(profile.links.github)}" target="_blank" rel="noopener">GitHub</a>
+        <a href="${esc(profile.links.youtube)}" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </div>
+    <p class="copy">2026 ${esc(profile.name)}. Feito em Belém, Pará. <a href="/llms.txt">llms.txt</a></p>
+  </div>
+</footer>
+<script>${MENU_SCRIPT}</script>
+</body>
+</html>
+`;
+}
+
+/* ---------- Página de evento ---------- */
+
+export function renderEventPage(event, events, profile) {
+  const role = roleKey(event.type);
+  const { year, day, month } = dateParts(event.date);
+  const photos = photosOf(event);
+  const others = sortEvents(events).filter((other) => other.slug !== event.slug);
+  const gallery = photos.map((photo) => `
+        <a href="/${esc(photo.src)}" target="_blank" rel="noopener noreferrer">
+          <figure><img src="/${esc(photo.src)}" alt="${esc(photo.alt)}" loading="lazy" decoding="async"><figcaption>${esc(photo.caption || photo.alt)}</figcaption></figure>
+        </a>`).join('');
+  const othersList = others.map((other) => `
+        <li data-role="${esc(roleKey(other.type))}"><a href="/eventos/${esc(other.slug)}/"><span class="ev-role">${esc(other.type)}</span><strong>${esc(other.title)}</strong><small>${esc(dateLabel(other.date))}</small></a></li>`).join('');
+
+  const main = `  <section class="ep-hero" aria-labelledby="ep-title">
     <div class="wrap">
       <a class="ep-back" href="/#eventos"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar para os eventos</a>
       <div class="ep-grid">
@@ -270,34 +305,55 @@ ${FONTS}
     ? `<section class="wrap ep-gallery" aria-label="Fotos de ${esc(event.title)}">${gallery}
   </section>`
     : `<section class="wrap"><p class="ep-note">Este registro reúne a minha participação no evento. Fale comigo para conversar sobre essa experiência.</p></section>`}
-
+${others.length ? `
+  <section class="wrap ep-others" aria-labelledby="ep-others-title">
+    <h2 id="ep-others-title">Outros eventos</h2>
+    <ul class="ep-others-list">${othersList}
+    </ul>
+  </section>
+` : ''}
   <section class="wrap ep-cta">
     <div class="invite">
       <p>Quer essa energia no palco ou nos bastidores do seu evento?</p>
       <a class="btn btn-main" href="/#contato">Falar comigo</a>
     </div>
-  </section>
-</main>
+  </section>`;
 
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <a class="logo" href="/" aria-label="thalyson.tech, início">thalyson.tech</a>
-        <p class="sign">Raízes paraenses. Pensamento global. Tecnologia com propósito.</p>
+  return page({
+    title: `${event.title} | ${event.type} de ${profile.name}`,
+    description: clip(`${profile.name}, ${event.type.toLowerCase()} em ${dateLabel(event.date)}, ${event.location.split(' - ').pop()}. ${sentence(event.description)}`),
+    canonical: eventUrl(event),
+    image: photos[0] ? `${SITE}/${photos[0].src}` : `${SITE}/${OG_IMAGE.path}`,
+    imageAlt: photos[0] ? photos[0].alt : OG_ALT,
+    imageSize: !photos[0],
+    jsonLd: jsonLdScript(eventGraph(event, profile)),
+    main,
+    profile,
+  });
+}
+
+/* ---------- Página 404 (GitHub Pages usa dist/404.html) ---------- */
+
+export function renderNotFound(profile) {
+  return page({
+    title: 'Página não encontrada | thalyson.tech',
+    description: 'O endereço que você abriu não existe ou mudou de lugar.',
+    canonical: null,
+    robots: 'noindex, follow',
+    ogType: 'website',
+    image: `${SITE}/${OG_IMAGE.path}`,
+    imageAlt: OG_ALT,
+    imageSize: true,
+    main: `  <section class="ep-hero" aria-labelledby="nf-title">
+    <div class="wrap">
+      <div class="ep-copy">
+        <span class="ev-role">Erro 404</span>
+        <h1 id="nf-title">Página não encontrada</h1>
+        <p class="ep-sum">O endereço que você abriu não existe ou mudou de lugar. Volte para o início ou veja os eventos.</p>
+        <p class="nf-actions"><a class="btn btn-main" href="/">Ir para o início</a> <a class="btn btn-line" href="/#eventos">Ver os eventos</a></p>
       </div>
-      <nav aria-label="Redes sociais">
-        <a href="https://linkedin.com/in/thalysonwilker" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.instagram.com/itkcah.py" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://github.com/thalisonwilker" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.youtube.com/@pythoncomthalyson/videos" target="_blank" rel="noopener">YouTube</a>
-      </nav>
     </div>
-    <p class="copy">2026 Thalyson Wilker. Feito em Belém, Pará.</p>
-  </div>
-</footer>
-<script>${MENU_SCRIPT}</script>
-</body>
-</html>
-`;
+  </section>`,
+    profile,
+  });
 }

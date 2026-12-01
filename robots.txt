@@ -1,4 +1,23 @@
+# thalyson.tech: conteúdo aberto para buscadores e para assistentes de IA.
 User-agent: *
 Allow: /
 
+# Busca e respostas de assistentes de IA (citam o site com link)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Coleta para treinamento de modelos
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+
+# Resumo do site para IAs: https://tech.thalyson.com/llms.txt
 Sitemap: https://tech.thalyson.com/sitemap.xml

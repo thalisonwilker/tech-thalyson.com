@@ -15,9 +15,13 @@ const types = {
   '.webp': 'image/webp',
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
 };
 
-const pages = new Set(['/index.html', '/styles.css', '/robots.txt', '/sitemap.xml']);
+const pages = new Set(['/index.html', '/styles.css', '/robots.txt', '/sitemap.xml', '/llms.txt', '/llms-full.txt', '/404.html']);
+const eventSlug = '[a-z0-9]+(?:-[a-z0-9]+)*';
+const eventPagePattern = new RegExp(`^/eventos/${eventSlug}/?$`);
+const eventMarkdownPattern = new RegExp(`^/eventos/${eventSlug}/index\\.md$`);
 
 export function createSiteServer({ root = 'dist', allowedHost } = {}) {
   const directory = resolve(root);
@@ -54,14 +58,15 @@ export function createSiteServer({ root = 'dist', allowedHost } = {}) {
     if (allowedHost && hostname !== allowedHost) return respond(404, 'Não encontrado');
     if (allowedHost) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
 
-    const isEventPage = /^\/eventos\/[a-z0-9]+(?:-[a-z0-9]+)*\/?$/.test(pathname);
+    const isEventPage = eventPagePattern.test(pathname);
+    const isEventMarkdown = eventMarkdownPattern.test(pathname);
     if (pathname === '/') pathname = '/index.html';
     else if (isEventPage) pathname = `${pathname.replace(/\/$/, '')}/index.html`;
     const file = resolve(directory, '.' + pathname);
 
     const isAllowedDir = pathname.startsWith('/assets/') || pathname.startsWith('/data/');
     if (
-      (!pages.has(pathname) && !isAllowedDir && !isEventPage) ||
+      (!pages.has(pathname) && !isAllowedDir && !isEventPage && !isEventMarkdown) ||
       !file.startsWith(directory + sep) ||
       !types[extname(file)] ||
       pathname.includes('..')

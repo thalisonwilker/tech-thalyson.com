@@ -95,7 +95,7 @@ test('serves canonical sitemap and robots', async () => {
 test('serves one page per event generated from data/events.json', async () => {
   const response = await get('/eventos/python-brasil-2024/');
   assert.equal(response.status, 200);
-  assert.match(response.body, /<title>Python Brasil 2024 \| thalyson\.tech<\/title>/);
+  assert.match(response.body, /<title>Python Brasil 2024 \| Participação de Thalyson Wilker<\/title>/);
   assert.equal((await get('/eventos/nao-existe/')).status, 404);
 });
 
