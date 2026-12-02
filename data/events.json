@@ -38,6 +38,91 @@
     }
   },
   {
+    "id": 14,
+    "slug": "python-norte-2026",
+    "coverPosition": "center 30%",
+    "title": "Python Norte 2026",
+    "date": "2026-07-03",
+    "location": "UNAMA - Ananindeua, PA",
+    "type": "Participação",
+    "status": "completed",
+    "description": "A maior conferência de Python voltada para a região Norte, de 3 a 5 de julho de 2026.",
+    "story": [
+      "De 3 a 5 de julho de 2026, estive na Python Norte, em Ananindeua.",
+      "Mais uma edição para reencontrar a comunidade, conhecer pessoas e guardar bons registros."
+    ],
+    "images": [
+      {
+        "src": "assets/python-norte-2026/selfie-em-grupo.jpg",
+        "alt": "Selfie de Thalyson, de chapéu azul, com dois participantes sorrindo.",
+        "caption": "Gente boa da comunidade."
+      },
+      {
+        "src": "assets/python-norte-2026/selfie-no-evento.jpg",
+        "alt": "Selfie de Thalyson com um participante de camiseta vinho.",
+        "caption": "Encontros do evento."
+      },
+      {
+        "src": "assets/python-norte-2026/com-participante.jpg",
+        "alt": "Thalyson abraçado com um participante, ambos com o crachá da Python Norte 2026.",
+        "caption": "Registro com o crachá no peito."
+      },
+      {
+        "src": "assets/python-norte-2026/encontro-a-noite.jpg",
+        "alt": "Selfie à noite em uma área de mesas ao ar livre, com Thalyson fazendo sinal de positivo.",
+        "caption": "A conversa continua à noite."
+      }
+    ],
+    "featured": true,
+    "primaryImage": {
+      "src": "assets/python-norte-2026/cracha-python-norte.jpg",
+      "alt": "Thalyson de camiseta laranja e chapéu azul mostrando o crachá da Python Norte 2026.",
+      "caption": "Crachá da Python Norte 2026."
+    }
+  },
+  {
+    "id": 15,
+    "slug": "dojo-web-scraping-2026",
+    "title": "II Dojo de Código: Web Scraping",
+    "date": "2026-06-13",
+    "location": "Belém, PA",
+    "type": "Organização",
+    "status": "completed",
+    "description": "Dojo de Python do GruPy Pará: prática coletiva de programação com web scraping e análise de dados.",
+    "story": [
+      "Um Dojo é um formato de aprendizado baseado em prática deliberada. Um grupo resolve um problema de programação em conjunto, com foco em colaboração, troca de técnicas e evolução gradual da solução.",
+      "Neste encontro, o desafio foi analisar o histórico do Brasil em Copas do Mundo: coletar os dados com web scraping, organizar e tratar as informações e aplicar modelos matemáticos para estimar a probabilidade de título em 2026."
+    ],
+    "images": [
+      {
+        "src": "assets/dojo-web-scraping-2026/dupla-programando.jpg",
+        "alt": "Dois participantes programam juntos em um notebook coberto de adesivos, diante de um quadro escrito 2º Dojo Coding.",
+        "caption": "Programando em par."
+      },
+      {
+        "src": "assets/dojo-web-scraping-2026/conversa-com-a-turma.jpg",
+        "alt": "Pessoa de camiseta azul conversa em pé com participantes sentados em uma sala de aula.",
+        "caption": "Troca de ideias com a turma."
+      },
+      {
+        "src": "assets/dojo-web-scraping-2026/codigo-no-notebook.jpg",
+        "alt": "Participante visto de costas lê código Python no notebook.",
+        "caption": "Código de web scraping na tela."
+      },
+      {
+        "src": "assets/dojo-web-scraping-2026/resultado-no-terminal.jpg",
+        "alt": "Terminal mostrando a análise com pandas e NumPy e a estimativa de 68,79% de chance do hexa.",
+        "caption": "O resultado do modelo para o hexa."
+      }
+    ],
+    "featured": true,
+    "primaryImage": {
+      "src": "assets/dojo-web-scraping-2026/sala-do-dojo.jpg",
+      "alt": "Sala com participantes acompanhando a apresentação do 2º Dojo Coding, com projetor e quadro ao fundo.",
+      "caption": "O II Dojo de Código em andamento."
+    }
+  },
+  {
     "id": 5,
     "slug": "ia-com-breja-2026",
     "title": "IA com breja 2026",
