@@ -428,6 +428,7 @@
       </div><!--/GALLERY_TILES-->
       <p class="gal-empty" id="gal-empty" hidden>Ainda não há fotos nesse filtro.</p>
       <div class="gal-more">
+        <button class="btn btn-main" id="gal-load" type="button" hidden>Mostrar mais fotos</button>
         <a class="btn btn-ghost" href="https://www.instagram.com/itkcah.py" target="_blank" rel="noopener">Mais registros no Instagram <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </div>
     </div>
@@ -878,18 +879,29 @@
   var gchips = Array.prototype.slice.call(document.querySelectorAll('.gchip'));
   var galEmpty = document.getElementById('gal-empty');
   function mosaicShots() { return Array.prototype.slice.call(document.querySelectorAll('#mosaic .shot')); }
+  var galLoad = document.getElementById('gal-load');
+  var galFilter = 'todos', galStep = 12, galLimit = galStep;
+  function renderGallery() {
+    var n = 0;
+    mosaicShots().forEach(function (x) {
+      var ok = galFilter === 'todos' || x.getAttribute('data-role') === galFilter;
+      if (ok) n++;
+      x.hidden = !ok || n > galLimit;
+    });
+    galEmpty.hidden = n > 0;
+    galLoad.hidden = n <= galLimit;
+    galLoad.textContent = 'Mostrar mais fotos (' + (n - galLimit) + ')';
+  }
   gchips.forEach(function (c) {
     c.addEventListener('click', function () {
-      var f = c.getAttribute('data-gf'), n = 0;
+      galFilter = c.getAttribute('data-gf');
+      galLimit = galStep;
       gchips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); });
-      mosaicShots().forEach(function (x) {
-        var ok = f === 'todos' || x.getAttribute('data-role') === f;
-        x.hidden = !ok;
-        if (ok) n++;
-      });
-      galEmpty.hidden = n > 0;
+      renderGallery();
     });
   });
+  galLoad.addEventListener('click', function () { galLimit += galStep; renderGallery(); });
+  renderGallery();
 
   /* Visualizador de fotos (galeria e mural do PyBar) */
   var lb = document.getElementById('lb');

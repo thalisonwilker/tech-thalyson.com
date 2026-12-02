@@ -22,20 +22,26 @@ const ICON_CAL = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect
 
 /* ---------- Home: eventos ---------- */
 
-function eventCard(event) {
-  const role = roleKey(event.type);
+// Foto de destaque do cartão: a principal do evento ou, se faltar, a primeira que existir.
+function eventCover(event, exists) {
+  const photo = photosOf(event).find((item) => exists(item.src));
   const { year, day, month } = dateParts(event.date);
-  const hasPhotos = photosOf(event).length > 0;
+  const date = `<div class="stub"><b>${day}</b><span>${month}</span><small>${year}</small></div>`;
+  if (!photo) return `<div class="ev-cover ev-cover-empty">${date}</div>`;
+  const position = event.coverPosition ? ` style="object-position:${esc(event.coverPosition)}"` : '';
+  return `<div class="ev-cover"><img src="/${esc(photo.src)}" alt="${esc(photo.alt)}" loading="lazy" decoding="async"${position}>${date}</div>`;
+}
+
+function eventCard(event, exists) {
+  const role = roleKey(event.type);
   return `
             <li class="event" data-role="${esc(role)}">
-              <div class="stub"><b>${day}</b><span>${month}</span><small>${year}</small></div>
+              ${eventCover(event, exists)}
               <div class="ev-body">
                 <span class="ev-role">${esc(event.type)}</span>
                 <h4><a href="/eventos/${esc(event.slug)}/">${esc(event.title)}</a></h4>
                 <time class="sr-only" datetime="${esc(event.date)}">${esc(dateLabel(event.date))}</time>
-                <p>${esc(event.description)}</p>
                 <p class="place">${ICON_PIN}${esc(event.location)}</p>
-                <span class="ev-more" aria-hidden="true">${hasPhotos ? 'Ver detalhes e fotos' : 'Ver detalhes'}${ICON_ARROW}</span>
               </div>
             </li>`;
 }
@@ -59,7 +65,7 @@ ${tiles}
       <p class="count" id="count" role="status" aria-live="polite">Mostrando ${events.length} ${events.length === 1 ? 'evento' : 'eventos'}.</p>`;
 }
 
-export function renderTimeline(events) {
+export function renderTimeline(events, exists = () => true) {
   const byYear = new Map();
   for (const event of sortEvents(events)) {
     const year = event.date.slice(0, 4);
@@ -69,7 +75,7 @@ export function renderTimeline(events) {
   const groups = [...byYear].map(([year, list]) => `
         <div class="year" data-year="${year}">
           <h3 class="year-label">${year}</h3>
-          <ol class="events">${list.map(eventCard).join('')}
+          <ol class="events">${list.map((event) => eventCard(event, exists)).join('')}
           </ol>
         </div>`).join('\n');
   return `<div class="timeline">${groups}
@@ -92,9 +98,15 @@ export function galleryItems(events, exists = () => true) {
     label: 'Comunidade',
     extra: 'shot-startup',
   }];
-  for (const event of sortEvents(events)) {
-    for (const photo of photosOf(event)) {
-      if (!exists(photo.src)) continue;
+  const queues = sortEvents(events).map((event) => ({
+    event,
+    photos: [...(event.images || []), event.primaryImage].filter((photo) => photo && exists(photo.src)),
+  }));
+  const rounds = Math.max(0, ...queues.map((queue) => queue.photos.length));
+  for (let round = 0; round < rounds; round += 1) {
+    for (const { event, photos } of queues) {
+      const photo = photos[round];
+      if (!photo) continue;
       items.push({
         src: `/${photo.src}`,
         alt: photo.alt,
@@ -162,7 +174,7 @@ export function fillHome(html, events, { exists, profile } = {}) {
   let out = html;
   out = fill(out, 'EVENTS_SUMMARY', renderSummary(events));
   out = fill(out, 'EVENTS_TILES', renderTiles(events));
-  out = fill(out, 'EVENTS_TIMELINE', renderTimeline(events));
+  out = fill(out, 'EVENTS_TIMELINE', renderTimeline(events, exists));
   out = fill(out, 'GALLERY_FILTERS', renderGalleryFilters(items));
   out = fill(out, 'GALLERY_TILES', renderGalleryTiles(items));
   out = fill(out, 'EVENTS_COUNT', String(events.length));

@@ -62,6 +62,7 @@
   {
     "id": 7,
     "slug": "devopsdays-campinas-2025",
+    "coverPosition": "20% 30%",
     "title": "DevOpsDays Campinas 2025",
     "date": "2025-10-18",
     "location": "Instituto de Computação, Unicamp - Campinas, SP",
@@ -125,6 +126,7 @@
   {
     "id": 8,
     "slug": "jornada-informatica-iema-2025",
+    "coverPosition": "50% 25%",
     "title": "II Jornada de Informática do IEMA",
     "date": "2025-09-26",
     "location": "IEMA Pleno Carutapera - Carutapera, MA",
@@ -181,6 +183,7 @@
   {
     "id": 9,
     "slug": "aws-meetup-belem-2025",
+    "coverPosition": "12% 50%",
     "title": "5º Meetup AWS User Group Belém",
     "date": "2025-09-20",
     "location": "Cine Líbero Luxardo - Belém, PA",
@@ -229,6 +232,7 @@
   {
     "id": 11,
     "slug": "xibesec-2025",
+    "coverPosition": "50% 55%",
     "title": "XibéSec 2025",
     "date": "2025-09-13",
     "location": "Beira Rio Hotel - Belém, PA",
@@ -298,6 +302,7 @@
   {
     "id": 10,
     "slug": "startup-day-belem-2025",
+    "coverPosition": "50% 25%",
     "title": "11º Startup Day Sebrae",
     "date": "2025-03-22",
     "location": "Espaço São José Liberto - Belém, PA",
