@@ -102,11 +102,13 @@ export function galleryItems(events, exists = () => true) {
     event,
     photos: [...(event.images || []), event.primaryImage].filter((photo) => photo && exists(photo.src)),
   }));
+  const seen = new Set();
   const rounds = Math.max(0, ...queues.map((queue) => queue.photos.length));
   for (let round = 0; round < rounds; round += 1) {
     for (const { event, photos } of queues) {
       const photo = photos[round];
-      if (!photo) continue;
+      if (!photo || seen.has(photo.src)) continue;
+      seen.add(photo.src);
       items.push({
         src: `/${photo.src}`,
         alt: photo.alt,

@@ -60,6 +60,45 @@
     "featured": true
   },
   {
+    "id": 12,
+    "slug": "python-brasil-2025",
+    "coverPosition": "50% 35%",
+    "title": "Python Brasil 2025",
+    "date": "2025-10-21",
+    "location": "São Paulo, SP",
+    "type": "Participação",
+    "status": "completed",
+    "description": "Comunidade, impressão 3D e o badge do Garoa Hacker Clube na Python Brasil",
+    "images": [
+      {
+        "src": "assets/python-brasil-2025/badge-garoa-hacker-clube.jpg",
+        "alt": "Mão segura o badge eletrônico do Garoa Hacker Clube, com a tela acesa, sobre o crachá vermelho do evento.",
+        "caption": "O badge do Garoa Hacker Clube."
+      },
+      {
+        "src": "assets/python-brasil-2025/estande-de-impressao-3d.jpg",
+        "alt": "Estande com peças impressas em 3D, placas Hacking is not a crime e um chaveiro PyLadies Belém.",
+        "caption": "Impressão 3D no estande, com PyLadies Belém."
+      },
+      {
+        "src": "assets/devopsdays-campinas-2025/adesivos-notebook.jpg",
+        "alt": "Notebook cheio de adesivos com uma placa Hacking is not a crime impressa em 3D.",
+        "caption": "Hacking is not a crime."
+      },
+      {
+        "src": "assets/python-brasil-2025/badge-reprogramado.jpg",
+        "alt": "Badge do Garoa Hacker Clube com a mensagem Python Norte 2026, Ananindeva, PA na tela.",
+        "caption": "O badge reprogramado: Python Norte 2026."
+      }
+    ],
+    "featured": true,
+    "primaryImage": {
+      "src": "assets/python-brasil-2025/encontro-na-python-brasil.jpg",
+      "alt": "Thalyson, com a camiseta da Python Brasil, sentado ao lado de um participante com a camiseta Python Fluente.",
+      "caption": "Um encontro na Python Brasil."
+    }
+  },
+  {
     "id": 7,
     "slug": "devopsdays-campinas-2025",
     "coverPosition": "20% 30%",
