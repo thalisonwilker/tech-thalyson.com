@@ -1,5 +1,43 @@
 [
   {
+    "id": 6,
+    "slug": "devopsdays-2026",
+    "title": "DevOpsDays Belém 2026",
+    "date": "2026-11-14",
+    "location": "Cesupa Campus Alcindo Cacela II - Belém, PA",
+    "type": "Organização",
+    "status": "completed",
+    "description": "6ª edição do DevOpsDays Belém, com palestras sobre DevOps, IA e segurança, fishbowl e mesa redonda.",
+    "images": [
+      {
+        "src": "assets/devopsdays-2026/cracha-thalyson.jpg",
+        "alt": "Thalyson mostra o crachá com o nome escrito à mão, de camiseta do DevOpsDays Belém.",
+        "caption": "Crachá e camiseta do evento."
+      },
+      {
+        "src": "assets/devopsdays-2026/palestra-proxima-entrada-1.jpg",
+        "alt": "Palestrante com microfone diante do telão com o slide “A próxima entrada é de vocês”, e o público de costas.",
+        "caption": "Do palco: converse com quem você ainda não conhece."
+      },
+      {
+        "src": "assets/devopsdays-2026/palestra-proxima-entrada-2.jpg",
+        "alt": "O mesmo slide, em outro momento da palestra, com o palestrante ao microfone ao lado do telão.",
+        "caption": "Ensinem, aprendam e sejam curiosos."
+      },
+      {
+        "src": "assets/devopsdays-2026/painel-mensagens.jpg",
+        "alt": "Painel do DevOpsDays Belém com recados escritos à mão, entre eles “Vamos codar um mundo mais justo”.",
+        "caption": "Recados deixados no painel."
+      }
+    ],
+    "featured": true,
+    "primaryImage": {
+      "src": "assets/devopsdays-2026/painel-devopsdays-belem.jpg",
+      "alt": "Thalyson sorri diante do painel do DevOpsDays Belém, com o logo do evento ao fundo.",
+      "caption": "No painel do DevOpsDays Belém."
+    }
+  },
+  {
     "id": 5,
     "slug": "ia-com-breja-2026",
     "title": "IA com breja 2026",
