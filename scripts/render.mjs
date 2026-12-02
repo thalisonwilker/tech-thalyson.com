@@ -283,6 +283,9 @@ export function renderEventPage(event, events, profile) {
   const othersList = others.map((other) => `
         <li data-role="${esc(roleKey(other.type))}"><a href="/eventos/${esc(other.slug)}/"><span class="ev-role">${esc(other.type)}</span><strong>${esc(other.title)}</strong><small>${esc(dateLabel(other.date))}</small></a></li>`).join('');
 
+  const story = (event.story || []).map((paragraph) => `
+    <p>${esc(paragraph)}</p>`).join('');
+
   const main = `  <section class="ep-hero" aria-labelledby="ep-title">
     <div class="wrap">
       <a class="ep-back" href="/#eventos"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar para os eventos</a>
@@ -300,7 +303,10 @@ export function renderEventPage(event, events, profile) {
       </div>
     </div>
   </section>
-
+${story ? `
+  <section class="wrap ep-story" aria-label="Relato sobre ${esc(event.title)}">${story}
+  </section>
+` : ''}
   ${gallery
     ? `<section class="wrap ep-gallery" aria-label="Fotos de ${esc(event.title)}">${gallery}
   </section>`

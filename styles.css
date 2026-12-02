@@ -431,6 +431,8 @@ html.lb-open{overflow:hidden}
 .ep-ticket b{font-family:var(--display);font-weight:800;font-size:5rem;line-height:.9;color:var(--role)}
 .ep-ticket span{font-weight:700;font-size:1.3rem}
 .ep-ticket small{color:var(--muted)}
+.ep-story{padding-block:clamp(8px,2vw,24px)}
+.ep-story p{max-width:68ch;margin:0 0 1em;font-size:1.08rem}
 .ep-gallery{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));padding-block:clamp(16px,3vw,32px)}
 .ep-gallery a{display:block;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:var(--acai-2);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 .ep-gallery a:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--folha);border-color:var(--folha)}

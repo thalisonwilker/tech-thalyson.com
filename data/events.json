@@ -123,6 +123,137 @@
     }
   },
   {
+    "id": 8,
+    "slug": "jornada-informatica-iema-2025",
+    "title": "II Jornada de Informática do IEMA",
+    "date": "2025-09-26",
+    "location": "IEMA Pleno Carutapera - Carutapera, MA",
+    "type": "Palestra",
+    "status": "completed",
+    "description": "Oficina de Python e Django no IEMA Pleno Carutapera",
+    "story": [
+      "Em 26/09/2025, no município de Carutapera-MA, participei da II Jornada de Informática do IEMA Pleno, com uma oficina de Python e Django. Foi um privilégio.",
+      "O programa pedagógico IEMA Pleno é um dos mais completos e acolhedores que já conheci. Me chamaram a atenção a qualidade técnica dos alunos e o domínio de tecnologia para resolver problemas do dia a dia.",
+      "Também foi muito bom conhecer a equipe de professores, profissionais de alta qualidade. Educar não é só ensinar, é também dar o exemplo, e vocês são referência em sensibilidade, honestidade, cuidado e dedicação.",
+      "Parabéns a cada um pelo trato atencioso com os alunos, que se desenvolvem não só em tecnologia, mas também nas artes e como cidadãos.",
+      "Obrigado, Ronan Santos e Romário Ribeiro, pela oportunidade de contribuir, especialmente com a linguagem Python, para a educação tecnológica de Carutapera-MA.",
+      "Contem comigo sempre."
+    ],
+    "images": [
+      {
+        "src": "assets/jornada-informatica-iema-2025/slide-bem-vindo-ao-django.jpg",
+        "alt": "Slide projetado com o texto Bem vindo ao Django, II Jornada de informática, IEMA Pleno Carutapera-MA.",
+        "caption": "Abertura da oficina."
+      },
+      {
+        "src": "assets/jornada-informatica-iema-2025/turma-da-oficina.jpg",
+        "alt": "Selfie de Thalyson com um grupo de camisetas da II Jornada da Informática em um laboratório.",
+        "caption": "Com a turma da Jornada."
+      },
+      {
+        "src": "assets/jornada-informatica-iema-2025/com-os-professores.jpg",
+        "alt": "Thalyson abraçado com dois participantes de crachá, os três com a camiseta da Jornada.",
+        "caption": "Com a equipe da Jornada."
+      },
+      {
+        "src": "assets/jornada-informatica-iema-2025/laboratorio.jpg",
+        "alt": "Estudantes usam notebooks nas bancadas do laboratório, com impressoras 3D ao fundo.",
+        "caption": "Mão na massa no laboratório."
+      },
+      {
+        "src": "assets/jornada-informatica-iema-2025/mostra-impressora-3d.jpg",
+        "alt": "Bancada com impressora 3D, carrinhos robóticos e peças impressas, observados por estudantes.",
+        "caption": "Impressão 3D e robótica na mostra."
+      },
+      {
+        "src": "assets/jornada-informatica-iema-2025/robotica-e-impressao-3d.jpg",
+        "alt": "Impressora 3D, kit de eletrônica, carrinhos com Arduino e medalhas impressas sobre a mesa.",
+        "caption": "Projetos feitos na escola."
+      }
+    ],
+    "featured": true,
+    "primaryImage": {
+      "src": "assets/jornada-informatica-iema-2025/com-a-camiseta-da-jornada.jpg",
+      "alt": "Thalyson e outro participante sorriem, ambos com a camiseta azul da II Jornada da Informática.",
+      "caption": "Com a camiseta da II Jornada."
+    }
+  },
+  {
+    "id": 9,
+    "slug": "aws-meetup-belem-2025",
+    "title": "5º Meetup AWS User Group Belém",
+    "date": "2025-09-20",
+    "location": "Cine Líbero Luxardo - Belém, PA",
+    "type": "Participação",
+    "status": "completed",
+    "description": "Computação em nuvem na sala de cinema mais charmosa de Belém",
+    "story": [
+      "Em 20/09/2025, participei do 5º meetup do AWS User Group Belém, realizado no Cine Líbero Luxardo, a sala de cinema mais charmosa de Belém.",
+      "Foi uma ótima experiência. Um encontro sobre computação em nuvem num cenário diferente do habitual, com a comunidade de tecnologia reunida.",
+      "Parabéns à organização pelo evento!"
+    ],
+    "images": [
+      {
+        "src": "assets/aws-meetup-belem-2025/abertura-no-cine-libero-luxardo.jpg",
+        "alt": "Tela do cinema com o anúncio do 5º meetup do AWS User Group Belém e o público nas poltronas.",
+        "caption": "A abertura na tela do cinema."
+      },
+      {
+        "src": "assets/aws-meetup-belem-2025/cracha-do-meetup.jpg",
+        "alt": "Mão segura o ingresso do meetup com o nome Thalyson.py e um chaveiro do AWS Summit, diante da plateia.",
+        "caption": "Meu ingresso do meetup."
+      },
+      {
+        "src": "assets/aws-meetup-belem-2025/palestra-autovalorizacao.jpg",
+        "alt": "Palestrante ao microfone diante de um slide sobre autovalorização, com a plateia assistindo.",
+        "caption": "Palestra sobre autovalorização."
+      },
+      {
+        "src": "assets/aws-meetup-belem-2025/palestra-monolito.jpg",
+        "alt": "Palestrante no palco diante do slide O Monólito: O Velho Confiável.",
+        "caption": "O monólito, o velho confiável."
+      },
+      {
+        "src": "assets/aws-meetup-belem-2025/slide-tracer.jpg",
+        "alt": "Slide projetado com o título Tracer e um trecho de código Python com AWS Lambda Powertools.",
+        "caption": "Rastreamento com AWS Lambda Powertools."
+      }
+    ],
+    "featured": true,
+    "primaryImage": {
+      "src": "assets/aws-meetup-belem-2025/entrada-do-meetup.jpg",
+      "alt": "Entrada decorada com balões azuis e brancos e o banner do AWS User Group Belém.",
+      "caption": "A entrada do meetup."
+    }
+  },
+  {
+    "id": 11,
+    "slug": "xibesec-2025",
+    "title": "XibéSec 2025",
+    "date": "2025-09-13",
+    "location": "Beira Rio Hotel - Belém, PA",
+    "type": "Participação",
+    "status": "completed",
+    "description": "Meu primeiro XibéSec: cibersegurança, governança de dados e perícia digital",
+    "story": [
+      "Em 13/09/2025 tive o prazer de participar do meu primeiro XibéSec, e foi muito bom poder aprender tanta coisa legal sobre cyber segurança, governança de dados, perícia digital e como a IA está ajudando polícias civis no combate a crimes de vários tipos!",
+      "E claro, os profissionais que palestraram e participaram do evento foram incríveis."
+    ],
+    "images": [
+      {
+        "src": "assets/xibesec-2025/palestra-ransomware.jpg",
+        "alt": "Palestrante no púlpito ao lado de um slide sobre o ransomware Hello Kitty, diante da plateia.",
+        "caption": "Palestra sobre o ransomware Hello Kitty."
+      }
+    ],
+    "featured": true,
+    "primaryImage": {
+      "src": "assets/xibesec-2025/cracha-thalyson.jpg",
+      "alt": "Thalyson mostra o crachá do XibéSec com os nomes Thalyson e EasyGestor escritos à mão.",
+      "caption": "Meu crachá do XibéSec."
+    }
+  },
+  {
     "id": 3,
     "slug": "python-norte-2025",
     "title": "Python Norte 2025",
@@ -130,7 +261,29 @@
     "location": "Unama Alcino Cacela - Belém, PA",
     "type": "Organização",
     "status": "completed",
-    "description": "A Maior conferência de Python do Norte do Brasil"
+    "description": "A Maior conferência de Python do Norte do Brasil",
+    "story": [
+      "Estar na Python Norte 2025 foi um dos momentos mais marcantes do ano de 2025.",
+      "Tive a felicidade de conhecer pessoas incríveis e ouvir histórias lindas. No fim, tudo é sobre pessoas e suas histórias."
+    ],
+    "images": [
+      {
+        "src": "assets/python-norte-2025/apoio-no-computador.jpg",
+        "alt": "Thalyson ajuda um participante diante do computador em um laboratório de informática.",
+        "caption": "Ajudando de perto no laboratório."
+      },
+      {
+        "src": "assets/python-norte-2025/selfie-na-escadaria.jpg",
+        "alt": "Selfie de Thalyson com três participantes sorrindo em uma escadaria.",
+        "caption": "Pessoas e suas histórias."
+      }
+    ],
+    "featured": true,
+    "primaryImage": {
+      "src": "assets/python-norte-2025/explicando-na-sala.jpg",
+      "alt": "Thalyson explica um conteúdo ao lado de uma tela, em uma sala com computadores e participantes.",
+      "caption": "Em sala, na Python Norte."
+    }
   },
   {
     "id": 2,
@@ -141,6 +294,44 @@
     "type": "Organização",
     "status": "completed",
     "description": "DevOpsDays Belém - 07 de Junho de 2025!"
+  },
+  {
+    "id": 10,
+    "slug": "startup-day-belem-2025",
+    "title": "11º Startup Day Sebrae",
+    "date": "2025-03-22",
+    "location": "Espaço São José Liberto - Belém, PA",
+    "type": "Participação",
+    "status": "completed",
+    "description": "A EasyGestor na batalha de pitchs das tech startups da Amazônia",
+    "story": [
+      "Em 22 de março de 2025, participei da 11ª edição do StartupDay, promovido pelo Sebrae. O evento reúne o ecossistema local de inovação com conteúdo relevante, workshops, mentorias e boas oportunidades de conexão.",
+      "Conheci startups incríveis e tive a felicidade de ver nosso CEO, Vitor Alves, apresentar a EasyGestor e levar a premiação da batalha de pitchs das tech startups da Amazônia.",
+      "Empreender é um grande desafio, e me sinto feliz em fazer parte de um ecossistema de empreendedores locais e regionais tão forte."
+    ],
+    "images": [
+      {
+        "src": "assets/startup-day-belem-2025/equipe-no-painel.jpg",
+        "alt": "Thalyson e outras cinco pessoas posam diante do painel do Startup Day.",
+        "caption": "No painel do Startup Day."
+      },
+      {
+        "src": "assets/startup-day-belem-2025/pitch-da-easygestor.jpg",
+        "alt": "Apresentador no palco diante do telão da EasyGestor, com o público registrando o momento.",
+        "caption": "O pitch da EasyGestor."
+      },
+      {
+        "src": "assets/startup-day-belem-2025/trofeu-batalha-de-startups.jpg",
+        "alt": "Mão segura o troféu de vencedor da batalha de startups do Startup Day 2025, com o nome Batch Tech.",
+        "caption": "O troféu da batalha de startups."
+      }
+    ],
+    "featured": true,
+    "primaryImage": {
+      "src": "assets/startup-day-belem-2025/com-o-trofeu.jpg",
+      "alt": "Thalyson sorri ao lado do troféu de vencedor da batalha de startups.",
+      "caption": "Com o troféu da batalha de startups."
+    }
   },
   {
     "id": 1,

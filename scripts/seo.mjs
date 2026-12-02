@@ -207,6 +207,8 @@ ${profile.talks.map((talk) => `- [${talk.title}](${SITE}/#palestras): ${talk.des
 `;
 }
 
+const storyOf = (event) => (event.story?.length ? `\n${event.story.join('\n\n')}\n` : '');
+
 export function renderEventMarkdown(event, profile) {
   const photos = photosOf(event);
   return `# ${event.title}
@@ -218,7 +220,7 @@ export function renderEventMarkdown(event, profile) {
 - Página: ${eventUrl(event)}
 
 ${sentence(event.description)}
-${photos.length ? `\n## Fotos\n\n${photos.map((photo) => `- ![${photo.alt}](${SITE}/${photo.src})${photo.caption ? ` ${photo.caption}` : ''}`).join('\n')}\n` : ''}
+${storyOf(event)}${photos.length ? `\n## Fotos\n\n${photos.map((photo) => `- ![${photo.alt}](${SITE}/${photo.src})${photo.caption ? ` ${photo.caption}` : ''}`).join('\n')}\n` : ''}
 [Todos os eventos de ${profile.name}](${SITE}/#eventos)
 `;
 }
@@ -235,7 +237,7 @@ export function renderLlmsFull(events, profile) {
 - Página: ${eventUrl(event)}
 
 ${sentence(event.description)}
-${photos.length ? `\nFotos:\n${photos.map((photo) => `- ${photo.alt} (${SITE}/${photo.src})`).join('\n')}\n` : ''}`;
+${storyOf(event)}${photos.length ? `\nFotos:\n${photos.map((photo) => `- ${photo.alt} (${SITE}/${photo.src})`).join('\n')}\n` : ''}`;
   }).join('\n');
   return `# ${profile.name}
 
