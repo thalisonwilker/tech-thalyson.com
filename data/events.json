@@ -60,6 +60,69 @@
     "featured": true
   },
   {
+    "id": 7,
+    "slug": "devopsdays-campinas-2025",
+    "title": "DevOpsDays Campinas 2025",
+    "date": "2025-10-18",
+    "location": "Instituto de Computação, Unicamp - Campinas, SP",
+    "type": "Palestra",
+    "status": "completed",
+    "description": "Cultura de DevOps no dia a dia de uma Startup da Amazônia",
+    "images": [
+      {
+        "src": "assets/devopsdays-campinas-2025/palestra-no-palco.jpg",
+        "alt": "Thalyson fala ao microfone diante do telão com o seu slide de apresentação no DevOpsDays Campinas.",
+        "caption": "No palco, contando a experiência da Amazônia."
+      },
+      {
+        "src": "assets/devopsdays-campinas-2025/card-palestrante.jpg",
+        "alt": "Card de divulgação com a foto de Thalyson Wilker, palestrante, e o tema da palestra.",
+        "caption": "Card de divulgação da palestra."
+      },
+      {
+        "src": "assets/devopsdays-campinas-2025/programacao.jpg",
+        "alt": "Painel da programação com a palestra de Thalyson Wilker às 15h05.",
+        "caption": "Na programação, às 15h05."
+      },
+      {
+        "src": "assets/devopsdays-campinas-2025/amigos-da-comunidade.jpg",
+        "alt": "Thalyson abraçado com quatro participantes em frente ao mural colorido, todos de crachá.",
+        "caption": "Com a comunidade em frente ao mural."
+      },
+      {
+        "src": "assets/devopsdays-campinas-2025/encontro-bastidores.jpg",
+        "alt": "Thalyson e outro participante posam juntos, ambos com o crachá do evento.",
+        "caption": "Encontros nos bastidores."
+      },
+      {
+        "src": "assets/devopsdays-campinas-2025/foto-oficial.jpg",
+        "alt": "Foto do público do DevOpsDays Campinas reunido no gramado em frente ao mural.",
+        "caption": "A foto oficial com todo mundo."
+      },
+      {
+        "src": "assets/devopsdays-campinas-2025/cracha-thalyson.jpg",
+        "alt": "Thalyson mostra o crachá do DevOpsDays Campinas 2025 com o nome escrito à mão.",
+        "caption": "Crachá do evento."
+      },
+      {
+        "src": "assets/devopsdays-campinas-2025/sacola-do-evento.jpg",
+        "alt": "Sacola preta com o logo do DevOpsDays Campinas.",
+        "caption": "Lembrança do evento."
+      },
+      {
+        "src": "assets/devopsdays-campinas-2025/adesivos-notebook.jpg",
+        "alt": "Notebook cheio de adesivos, entre eles o do DevOpsDays Campinas, com uma placa Hacking is not a crime.",
+        "caption": "Mais um adesivo para o notebook."
+      }
+    ],
+    "featured": true,
+    "primaryImage": {
+      "src": "assets/devopsdays-campinas-2025/painel-devopsdays-campinas.jpg",
+      "alt": "Thalyson sorri diante do painel do DevOpsDays Campinas, com o logo do evento ao fundo.",
+      "caption": "No painel do DevOpsDays Campinas."
+    }
+  },
+  {
     "id": 3,
     "slug": "python-norte-2025",
     "title": "Python Norte 2025",
