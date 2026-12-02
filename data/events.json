@@ -60,6 +60,58 @@
     "featured": true
   },
   {
+    "id": 13,
+    "slug": "cop30-belem-2025",
+    "coverPosition": "50% 25%",
+    "title": "COP30 Belém",
+    "date": "2025-11-10",
+    "location": "Belém, PA",
+    "type": "Participação",
+    "status": "completed",
+    "description": "Como visitante na conferência do clima da ONU, na Amazônia",
+    "story": [
+      "Em novembro de 2025, participei da COP30 como visitante. Foi especial ver Belém, no coração da Amazônia, receber a conferência do clima da ONU e poder acompanhar de perto um momento histórico para a nossa região."
+    ],
+    "images": [
+      {
+        "src": "assets/cop30-belem-2025/selfie-thalyson.jpg",
+        "alt": "Selfie de Thalyson de boina e fones de ouvido.",
+        "caption": "Visitante na COP30."
+      },
+      {
+        "src": "assets/cop30-belem-2025/cupula-dos-povos.jpg",
+        "alt": "Faixa da Cúpula dos Povos Rumo à COP30 na entrada do espaço.",
+        "caption": "A Cúpula dos Povos."
+      },
+      {
+        "src": "assets/cop30-belem-2025/roda-no-espaco-do-mpf.jpg",
+        "alt": "Povos indígenas reunidos no espaço do MPF para o debate COP das Águas.",
+        "caption": "COP das Águas, no espaço do MPF."
+      },
+      {
+        "src": "assets/cop30-belem-2025/artesanato-indigena.jpg",
+        "alt": "Peças de miçangas e grafismos indígenas expostos no chão.",
+        "caption": "Artesanato e grafismos indígenas."
+      },
+      {
+        "src": "assets/cop30-belem-2025/coletivo-amazonizando.jpg",
+        "alt": "Grupo reunido no palco com a faixa do Coletivo Amazonizando.",
+        "caption": "Cultura no palco, com o Coletivo Amazonizando."
+      },
+      {
+        "src": "assets/cop30-belem-2025/escultura-cop30.jpg",
+        "alt": "Escultura de um ser com rosto de onça e chifres abraçando o globo, com o letreiro COP30.",
+        "caption": "A escultura da COP30."
+      }
+    ],
+    "featured": true,
+    "primaryImage": {
+      "src": "assets/cop30-belem-2025/entrada-da-cop30.jpg",
+      "alt": "Fachada de palha com o letreiro COP30 Brasil Amazônia Belém 2025 e visitantes na entrada.",
+      "caption": "A entrada da COP30 em Belém."
+    }
+  },
+  {
     "id": 12,
     "slug": "python-brasil-2025",
     "coverPosition": "50% 35%",

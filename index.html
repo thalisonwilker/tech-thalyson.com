@@ -232,7 +232,7 @@
           <span class="ph ph-2"><span class="ln">curioso</span><span class="ln">por natureza</span></span>
           <span class="ph ph-3"><span class="ln">e empreendedor</span><span class="ln">por propósito.</span></span>
         </h1>
-        <p class="hero-lead">Sou desenvolvedor de software paraense, apaixonado por tecnologia, inteligência artificial e inovação. Transformo problemas reais em soluções digitais, conectando engenharia de software, automação e visão de negócio.</p>
+        <p class="hero-lead">Desenvolvedor de software paraense. Transformo problemas reais em soluções digitais com Python, automação e IA.</p>
         <div class="hero-cta">
           <a class="btn btn-main" href="#eventos">
             Ver meus eventos
@@ -277,18 +277,6 @@
       </div>
     </div>
   </section>
-
-  <!-- FAIXA -->
-  <div class="marquee" aria-label="Assinatura: Raízes paraenses. Pensamento global. Tecnologia com propósito.">
-    <div class="track">
-      <div class="group">
-        <span>Raízes paraenses.</span><i></i><span>Pensamento global.</span><i></i><span>Tecnologia com propósito.</span><i></i><span>Python como início, meio e fim.</span><i></i>
-      </div>
-      <div class="group" aria-hidden="true">
-        <span>Raízes paraenses.</span><i></i><span>Pensamento global.</span><i></i><span>Tecnologia com propósito.</span><i></i><span>Python como início, meio e fim.</span><i></i>
-      </div>
-    </div>
-  </div>
 
   <!-- EVENTOS -->
   <section class="section" id="eventos" aria-labelledby="eventos-title">
@@ -381,6 +369,7 @@
         </div>
 
       </div><!--/EVENTS_TIMELINE-->
+      <div class="ev-more-wrap"><button class="btn btn-ghost" id="ev-all" type="button" hidden>Ver todos os eventos</button></div>
 
       <div class="invite">
         <p>Quer essa energia no palco ou nos bastidores do seu evento?</p>
@@ -428,7 +417,7 @@
       </div><!--/GALLERY_TILES-->
       <p class="gal-empty" id="gal-empty" hidden>Ainda não há fotos nesse filtro.</p>
       <div class="gal-more">
-        <button class="btn btn-main" id="gal-load" type="button" hidden>Mostrar mais fotos</button>
+        <button class="btn btn-main" id="gal-load" type="button" hidden>Ver todas as fotos</button>
         <a class="btn btn-ghost" href="https://www.instagram.com/itkcah.py" target="_blank" rel="noopener">Mais registros no Instagram <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </div>
     </div>
@@ -810,18 +799,26 @@
     t.querySelector('.tile-n').textContent = n;
   });
 
+  var evAll = document.getElementById('ev-all');
+  var evFilter = 'todos', evStep = 6, evOpen = false;
   function applyFilter(role) {
-    var shown = 0;
+    var shown = 0, total = 0;
+    evFilter = role;
     tiles.forEach(function (t) { t.setAttribute('aria-pressed', String(t.getAttribute('data-filter') === role)); });
     events.forEach(function (e) {
       var ok = role === 'todos' || e.getAttribute('data-role') === role;
-      e.hidden = !ok;
-      if (ok) shown++;
+      if (ok) total++;
+      e.hidden = !ok || (!evOpen && total > evStep);
+      if (!e.hidden) shown++;
     });
+    evAll.hidden = shown === total;
+    evAll.textContent = 'Ver todos (' + total + ')';
     years.forEach(function (y) { y.hidden = !y.querySelector('.event:not([hidden])'); });
-    count.textContent = 'Mostrando ' + shown + ' ' + (labels[role] || 'eventos') + '.';
+    count.textContent = 'Mostrando ' + (shown < total ? shown + ' de ' + total : total) + ' ' + (labels[role] || 'eventos') + '.';
   }
-  tiles.forEach(function (t) { t.addEventListener('click', function () { applyFilter(t.getAttribute('data-filter')); }); });
+  tiles.forEach(function (t) { t.addEventListener('click', function () { evOpen = false; applyFilter(t.getAttribute('data-filter')); }); });
+  evAll.addEventListener('click', function () { evOpen = true; applyFilter(evFilter); });
+  applyFilter(evFilter);
 
   /* Abas de frases */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
@@ -880,7 +877,7 @@
   var galEmpty = document.getElementById('gal-empty');
   function mosaicShots() { return Array.prototype.slice.call(document.querySelectorAll('#mosaic .shot')); }
   var galLoad = document.getElementById('gal-load');
-  var galFilter = 'todos', galStep = 12, galLimit = galStep;
+  var galFilter = 'todos', galStep = 8, galLimit = galStep;
   function renderGallery() {
     var n = 0;
     mosaicShots().forEach(function (x) {
@@ -890,7 +887,7 @@
     });
     galEmpty.hidden = n > 0;
     galLoad.hidden = n <= galLimit;
-    galLoad.textContent = 'Mostrar mais fotos (' + (n - galLimit) + ')';
+    galLoad.textContent = 'Ver todas as fotos (' + n + ')';
   }
   gchips.forEach(function (c) {
     c.addEventListener('click', function () {
@@ -900,7 +897,7 @@
       renderGallery();
     });
   });
-  galLoad.addEventListener('click', function () { galLimit += galStep; renderGallery(); });
+  galLoad.addEventListener('click', function () { galLimit = Infinity; renderGallery(); });
   renderGallery();
 
   /* Visualizador de fotos (galeria e mural do PyBar) */

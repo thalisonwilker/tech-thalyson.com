@@ -141,31 +141,19 @@ h1,h2,h3,h4{font-family:var(--display);text-wrap:balance}
 .b-band .r2{background:var(--tucupi)}
 .b-band .r3{background:var(--lilas)}
 
-/* ---------- Faixa ---------- */
-.marquee{border-block:1px solid var(--line);background:var(--acai-2);overflow:hidden}
-.track{display:flex;width:max-content;animation:scroll 40s linear infinite}
-.marquee:hover .track{animation-play-state:paused}
-.group{display:flex;align-items:center;gap:34px;padding:22px 17px;flex:none}
-.group span{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3.6vw,2.6rem);letter-spacing:-.025em;white-space:nowrap}
-.group span:nth-of-type(even){color:transparent;-webkit-text-stroke:1.4px var(--folha)}
-.group i{width:12px;height:12px;flex:none;background:var(--tucupi);transform:rotate(45deg)}
-@keyframes scroll{to{transform:translateX(-50%)}}
-
 /* ---------- Títulos de seção ---------- */
 .head{display:grid;gap:14px;margin-bottom:clamp(32px,5vw,56px);max-width:62ch}
 .head h2{font-weight:800;font-size:clamp(2.1rem,5vw,3.6rem);line-height:1;letter-spacing:-.03em}
 .head p{color:var(--muted);font-size:1.1rem}
 
 /* ---------- Eventos ---------- */
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (min-width:760px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.tile{--role:var(--farinha);display:grid;gap:6px;text-align:left;padding:18px 20px;border-radius:22px;border:1px solid var(--line);background:rgba(34,16,58,.6);color:var(--farinha);font:inherit;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{--role:var(--farinha);display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:7px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--farinha);font:inherit;font-size:.95rem;cursor:pointer;transition:background-color .18s ease,border-color .18s ease}
 .tile[data-filter="palestra"]{--role:var(--folha)}
 .tile[data-filter="organizacao"]{--role:var(--tucupi)}
 .tile[data-filter="participacao"]{--role:var(--lilas)}
-.tile:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--role)}
-.tile-n{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,5vw,3.8rem);line-height:1;color:var(--role)}
-.tile-l{color:var(--muted);font-weight:500}
+.tile:hover{border-color:var(--role)}
+.tile-n{order:2;font-weight:700;color:var(--role)}
 .tile[aria-pressed="true"]{background:var(--role);border-color:var(--role)}
 .tile[aria-pressed="true"] .tile-n,.tile[aria-pressed="true"] .tile-l{color:var(--acai)}
 .count{margin-top:18px;color:var(--muted);font-size:.95rem}
@@ -182,7 +170,7 @@ h1,h2,h3,h4{font-family:var(--display);text-wrap:balance}
 .event[data-role="organizacao"]{--role:var(--tucupi)}
 .event[data-role="participacao"]{--role:var(--lilas)}
 .event:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--role);border-color:var(--role)}
-.ev-cover{position:relative;min-height:100%;background:repeating-linear-gradient(135deg,var(--acai-3) 0 14px,var(--acai-2) 14px 28px)}
+.ev-cover{position:relative;min-height:100%;background:var(--acai-3)}
 .ev-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (min-width:640px){.ev-cover{min-height:0;aspect-ratio:16/10}}
 .stub{position:absolute;left:8px;top:8px;display:grid;justify-items:center;min-width:54px;padding:7px 8px;border-radius:14px;background:rgba(23,11,38,.88)}
@@ -230,6 +218,7 @@ h1,h2,h3,h4{font-family:var(--display);text-wrap:balance}
   .shot:not(.s-big):not(.s-wide) .shot-cap small{display:none}
 }
 .gal-empty{margin-top:18px;color:var(--muted)}
+.ev-more-wrap{display:flex;justify-content:center;margin-top:8px}
 .gal-more{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
 /* Visualizador de fotos */
@@ -392,8 +381,7 @@ html.lb-open{overflow:hidden}
 /* ---------- Movimento reduzido ---------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .lanyard,.track,.logo .cursor,.term-body .cur{animation:none}
-  .track{width:auto;flex-wrap:wrap}
+  .lanyard,.logo .cursor,.term-body .cur{animation:none}
   .group[aria-hidden="true"]{display:none}
   .btn,.tile,.event,.badge-tilt,.shot,.shot-btn img,.pol{transition:none}
   .lit .fl{animation:none}
